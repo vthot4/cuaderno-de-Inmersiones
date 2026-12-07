@@ -6,6 +6,30 @@ const markdown = (carpeta: string) => glob({ pattern: '**/*.md', base: `./src/co
 
 const profundidad = z.object({ min: z.number().min(0), max: z.number().positive() });
 
+const posicion = z.object({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) });
+
+/** Mapa de detalle de una zona: puntos de referencia, trazos (rutas) y círculos de zona aproximada. */
+const mapaDetalle = z.object({
+  titulo: z.string(),
+  /** Aviso bajo el mapa: de dónde salen las posiciones y con qué precisión. */
+  nota: z.string().optional(),
+  puntos: z
+    .array(
+      posicion.extend({
+        nombre: z.string(),
+        tipo: z.enum(['entrada', 'ancla', 'referencia']).default('referencia'),
+        nota: z.string().optional(),
+      }),
+    )
+    .min(1),
+  trazos: z
+    .array(z.object({ nombre: z.string(), puntos: z.array(z.tuple([posicion.shape.lat, posicion.shape.lon])).min(2) }))
+    .default([]),
+  areas: z
+    .array(posicion.extend({ nombre: z.string(), radio: z.number().positive(), nota: z.string().optional() }))
+    .default([]),
+});
+
 const zonas = defineCollection({
   loader: markdown('zonas'),
   schema: ({ image }) =>
@@ -14,10 +38,12 @@ const zonas = defineCollection({
       resumen: z.string(),
       comunidad: z.enum(['Galicia', 'Asturias', 'Cantabria', 'Euskadi']),
       localidad: z.string(),
-      coordenadas: z.object({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) }),
+      coordenadas: posicion,
       profundidad,
       acceso: z.enum(['costa', 'barco']),
       nivel: z.string().optional(),
+      fauna: z.array(reference('especies')).default([]),
+      mapa: mapaDetalle.optional(),
       imagen: z.object({ src: image(), alt: z.string() }).optional(),
     }),
 });

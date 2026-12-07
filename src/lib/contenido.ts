@@ -34,3 +34,16 @@ export async function especiesDe(inmersion: Inmersion) {
     }),
   );
 }
+
+/** Especies que la zona declara como habituales, con la misma comprobación que `zonaDe`. */
+export async function especiesHabituales(zona: CollectionEntry<'zonas'>) {
+  return Promise.all(
+    zona.data.fauna.map(async (referencia) => {
+      const especie = await getEntry(referencia);
+      if (!especie) {
+        throw new Error(`La zona «${zona.id}» cita una especie que no existe: «${referencia.id}».`);
+      }
+      return especie;
+    }),
+  );
+}

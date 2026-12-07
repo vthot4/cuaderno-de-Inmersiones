@@ -17,7 +17,7 @@ npm run check    # comprueba tipos y frontmatter
 Cada entrada es un archivo Markdown en `src/content/`. El nombre del archivo es su dirección:
 `src/content/zonas/playa-de-ostende.md` → `/zonas/playa-de-ostende/`.
 
-Las fichas de especies y el artículo de `temas/` que hay ahora son de ejemplo: sirven de plantilla y se pueden borrar.
+La ficha de `gelidium` y el artículo de `temas/` que hay ahora son de ejemplo: sirven de plantilla y se pueden borrar.
 
 ### Inmersión — `src/content/inmersiones/`
 
@@ -58,10 +58,29 @@ coordenadas: { lat: 43.3891, lon: -3.2268 }   # grados decimales; oeste en negat
 profundidad: { min: 0, max: 15 }
 acceso: costa                  # costa | barco
 nivel: Todos los niveles       # opcional
+fauna: [congrio, sepia]        # opcional: especies habituales aunque no las hayas anotado en una inmersión
 ---
 ```
 
 La zona aparece en el mapa de `/zonas/`, y su página lista sola las inmersiones hechas allí y las especies vistas.
+Las de `fauna` salen aparte, como «Fauna que se puede ver», salvo las que ya hayas visto.
+
+Opcionalmente, una zona puede llevar un **mapa de detalle** (carta y ortofoto), por ejemplo para marcar anclas, pecios
+o la ruta. Va en el frontmatter, bajo `mapa:`:
+
+```yaml
+mapa:
+  titulo: Mapa de las anclas
+  nota: De dónde salen las posiciones y con qué precisión.   # opcional, sale bajo el mapa
+  puntos:                      # al menos uno; tipo: entrada | ancla | referencia (por defecto)
+    - { nombre: Entrada, tipo: entrada, lat: 43.38912, lon: -3.22682, nota: Texto del globo }
+  trazos:                      # opcional: líneas discontinuas, listas de [lat, lon]
+    - { nombre: Ruta, puntos: [[43.3891, -3.2268], [43.3899, -3.2259]] }
+  areas:                       # opcional: círculos de zona aproximada, radio en metros
+    - { nombre: Zona, lat: 43.3905, lon: -3.2218, radio: 90 }
+```
+
+Para añadir una ancla localizada con GPS: un punto con `tipo: ancla`.
 
 ### Especie (fauna o flora) — `src/content/especies/`
 

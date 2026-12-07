@@ -6,7 +6,7 @@ import Encabezado from '../../components/Encabezado.astro';
 import MapaZonas from '../../components/MapaZonas.astro';
 import TarjetaEspecie from '../../components/TarjetaEspecie.astro';
 import TarjetaInmersion from '../../components/TarjetaInmersion.astro';
-import { especiesDe, inmersionesRecientes } from '../../lib/contenido';
+import { especiesDe, especiesHabituales, inmersionesRecientes } from '../../lib/contenido';
 import { coordenadas } from '../../lib/sitio';
 
 export async function getStaticPaths() {
@@ -15,12 +15,14 @@ export async function getStaticPaths() {
 }
 
 const { zona } = Astro.props;
-const { nombre, resumen, comunidad, localidad, acceso, nivel, profundidad, imagen } = zona.data;
+const { nombre, resumen, comunidad, localidad, acceso, nivel, profundidad, imagen, mapa } = zona.data;
 const { lat, lon } = zona.data.coordenadas;
 
 const inmersiones = (await inmersionesRecientes()).filter(({ data }) => data.zona.id === zona.id);
 const vistas = (await Promise.all(inmersiones.map(especiesDe))).flat();
 const especies = [...new Map(vistas.map((especie) => [especie.id, especie])).values()];
+const vistasIds = new Set(especies.map((especie) => especie.id));
+const habituales = (await especiesHabituales(zona)).filter((especie) => !vistasIds.has(especie.id));
 const { Content } = await render(zona);
 ---
 
@@ -57,6 +59,23 @@ const { Content } = await render(zona);
     </div>
 
     {
+      mapa && (
+        <section class="bloque">
+          <h2>{mapa.titulo}</h2>
+          <MapaZonas
+            puntos={mapa.puntos}
+            trazos={mapa.trazos}
+            areas={mapa.areas}
+            etiqueta={mapa.titulo}
+            alto="32rem"
+            detalle
+          />
+          {mapa.nota && <p class="pie-mapa">{mapa.nota}</p>}
+        </section>
+      )
+    }
+
+    {
       inmersiones.length > 0 && (
         <section class="bloque">
           <h2>Inmersiones aquí</h2>
@@ -85,6 +104,21 @@ const { Content } = await render(zona);
         </section>
       )
     }
+
+    {
+      habituales.length > 0 && (
+        <section class="bloque">
+          <h2>Fauna que se puede ver</h2>
+          <ul class="rejilla">
+            {habituales.map((especie) => (
+              <li>
+                <TarjetaEspecie especie={especie} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </div>
 </Base>
 
@@ -92,5 +126,12 @@ const { Content } = await render(zona);
   aside {
     display: grid;
     gap: 1.75rem;
+  }
+
+  .pie-mapa {
+    margin-top: 0.75rem;
+    max-width: 60ch;
+    font-size: 0.9375rem;
+    color: var(--tinta-suave);
   }
 </style>

@@ -7,18 +7,48 @@ interface Punto {
   lon: number;
   /** Enlace a la ficha de la zona, para el globo del marcador. */
   href?: string;
+  /** `entrada` y `referencia` usan la boya; `ancla` dibuja un ancla. */
+  tipo?: 'entrada' | 'ancla' | 'referencia';
+  nota?: string;
+}
+
+interface Trazo {
+  nombre: string;
+  puntos: [number, number][];
+}
+
+interface Area {
+  nombre: string;
+  lat: number;
+  lon: number;
+  /** Metros. */
+  radio: number;
+  nota?: string;
 }
 
 interface Props {
   puntos: Punto[];
   etiqueta: string;
   alto?: string;
+  trazos?: Trazo[];
+  areas?: Area[];
+  /** Ofrece también la ortofoto, útil para ver la costa de cerca. Con `true` el mapa se encuadra más cerca. */
+  detalle?: boolean;
 }
 
-const { puntos, etiqueta, alto = '26rem' } = Astro.props;
+const { puntos, etiqueta, alto = '26rem', trazos = [], areas = [], detalle = false } = Astro.props;
 ---
 
-<div class="mapa" role="region" aria-label={etiqueta} data-puntos={JSON.stringify(puntos)} style={`height:${alto}`}>
+<div
+  class="mapa"
+  role="region"
+  aria-label={etiqueta}
+  data-puntos={JSON.stringify(puntos)}
+  data-trazos={JSON.stringify(trazos)}
+  data-areas={JSON.stringify(areas)}
+  data-detalle={detalle ? '' : undefined}
+  style={`height:${alto}`}
+>
 </div>
 
 <script>
@@ -29,27 +59,99 @@ const { puntos, etiqueta, alto = '26rem' } = Astro.props;
     lat: number;
     lon: number;
     href?: string;
+    tipo?: 'entrada' | 'ancla' | 'referencia';
+    nota?: string;
   }
+
+  interface Trazo {
+    nombre: string;
+    puntos: [number, number][];
+  }
+
+  interface Area {
+    nombre: string;
+    lat: number;
+    lon: number;
+    radio: number;
+    nota?: string;
+  }
+
+  const ANCLA_SVG =
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M8 11h8M4.5 14c.6 3.6 3.6 7 7.5 7s6.9-3.4 7.5-7"/></svg>';
+
+  const globo = (nombre: string, nota?: string, href?: string) => {
+    const caja = document.createElement('div');
+    const titulo = document.createElement(href ? 'a' : 'strong');
+    titulo.textContent = nombre;
+    if (href) titulo.setAttribute('href', href);
+    caja.append(titulo);
+    if (nota) {
+      const texto = document.createElement('p');
+      texto.textContent = nota;
+      caja.append(texto);
+    }
+    return caja;
+  };
 
   for (const lienzo of document.querySelectorAll<HTMLElement>('.mapa')) {
     const puntos: Punto[] = JSON.parse(lienzo.dataset.puntos ?? '[]');
+    const trazos: Trazo[] = JSON.parse(lienzo.dataset.trazos ?? '[]');
+    const areas: Area[] = JSON.parse(lienzo.dataset.areas ?? '[]');
+    const detalle = lienzo.dataset.detalle !== undefined;
     const mapa = L.map(lienzo, { scrollWheelZoom: false });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 17,
+    const carta = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: detalle ? 19 : 17,
+      className: 'tesela-carta',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(mapa);
 
-    const boya = L.divIcon({ className: 'boya', iconSize: [20, 20] });
-    const marcadores = puntos.map((punto) => {
-      const globo = document.createElement(punto.href ? 'a' : 'span');
-      globo.textContent = punto.nombre;
-      if (punto.href) globo.setAttribute('href', punto.href);
-      return L.marker([punto.lat, punto.lon], { icon: boya, title: punto.nombre }).bindPopup(globo).addTo(mapa);
-    });
+    if (detalle) {
+      const ortofoto = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 19, attribution: 'Imagen &copy; Esri, Maxar, Earthstar Geographics' },
+      );
+      L.control.layers({ Carta: carta, Ortofoto: ortofoto }, undefined, { collapsed: false }).addTo(mapa);
+    }
 
-    if (puntos.length > 1) {
-      mapa.fitBounds(L.featureGroup(marcadores).getBounds().pad(0.3), { maxZoom: 12 });
+    const boya = L.divIcon({ className: 'boya', iconSize: [20, 20] });
+    const ancla = L.divIcon({ className: 'ancla', html: ANCLA_SVG, iconSize: [30, 30], popupAnchor: [0, -14] });
+    // El encuadre se calcula a mano: un círculo no sabe su extensión hasta que el mapa tiene vista.
+    const limites = L.latLngBounds([]);
+
+    for (const punto of puntos) {
+      const marcador = L.marker([punto.lat, punto.lon], {
+        icon: punto.tipo === 'ancla' ? ancla : boya,
+        title: punto.nombre,
+      })
+        .bindPopup(globo(punto.nombre, punto.nota, punto.href))
+        .addTo(mapa);
+      limites.extend(marcador.getLatLng());
+    }
+
+    for (const trazo of trazos) {
+      for (const vertice of trazo.puntos) limites.extend(vertice);
+      L.polyline(trazo.puntos, { color: '#a3323f', weight: 3, dashArray: '8 6' })
+        .bindPopup(globo(trazo.nombre))
+        .addTo(mapa);
+    }
+
+    for (const area of areas) {
+      limites.extend(L.latLng(area.lat, area.lon).toBounds(area.radio * 2));
+      L.circle([area.lat, area.lon], {
+        radius: area.radio,
+        color: '#d9ad42',
+        weight: 2,
+        dashArray: '4 5',
+        fillColor: '#d9ad42',
+        fillOpacity: 0.18,
+      })
+        .bindPopup(globo(area.nombre, area.nota))
+        .addTo(mapa);
+    }
+
+    if (puntos.length + trazos.length + areas.length > 1) {
+      mapa.fitBounds(limites.pad(detalle ? 0.15 : 0.3), { maxZoom: detalle ? 18 : 12 });
     } else if (puntos.length === 1) {
       mapa.setView([puntos[0].lat, puntos[0].lon], 12);
     } else {
@@ -69,8 +171,8 @@ const { puntos, etiqueta, alto = '26rem' } = Astro.props;
     isolation: isolate;
   }
 
-  /* Tono de carta náutica vieja sobre las teselas. */
-  .mapa .leaflet-tile-pane {
+  /* Tono de carta náutica vieja sobre las teselas de la carta; la ortofoto va sin tocar. */
+  .mapa .tesela-carta {
     filter: sepia(0.28) saturate(0.75) hue-rotate(-8deg);
   }
 
@@ -78,6 +180,16 @@ const { puntos, etiqueta, alto = '26rem' } = Astro.props;
     border: 3px solid var(--espuma);
     border-radius: 50%;
     background: var(--ocle);
+    box-shadow: 0 2px 6px rgb(4 22 28 / 0.5);
+  }
+
+  .ancla {
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--espuma);
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--laminaria);
     box-shadow: 0 2px 6px rgb(4 22 28 / 0.5);
   }
 
@@ -95,7 +207,16 @@ const { puntos, etiqueta, alto = '26rem' } = Astro.props;
     font: 0.875rem var(--f-dato);
   }
 
+  .mapa .leaflet-popup-content p {
+    margin: 0.35rem 0 0;
+  }
+
   .mapa .leaflet-popup-content a {
     color: var(--ocle);
+  }
+
+  .mapa .leaflet-control-layers {
+    border-radius: 3px;
+    font: 0.8125rem var(--f-dato);
   }
 </style>
