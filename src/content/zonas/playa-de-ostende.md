@@ -7,6 +7,51 @@ coordenadas: { lat: 43.3891, lon: -3.2268 }
 profundidad: { min: 0, max: 15 }
 acceso: costa
 nivel: Todos los niveles
+fauna: [congrio, rascacio, cabracho, sepia]
+mapa:
+  titulo: Mapa de las anclas
+  nota: >-
+    Las posiciones de las anclas de hierro no están publicadas, así que no hay marcadores de ellas. Lo que sí se
+    puede fijar: la entrada (coordenadas del briefing del club Mundo Marino), la piscina y los restos del cargadero
+    (leídos sobre ortofoto, unos 20 m de error) y el ancla lítica que sacó Patrimonio en septiembre de 2026, que la
+    nota oficial sitúa «frente al cargadero», a 12 m: el círculo es solo orientativo. La línea discontinua es la
+    pared de la ruta dibujada a ojo. No sirve para navegar.
+  puntos:
+    - nombre: Entrada
+      tipo: entrada
+      lat: 43.38912
+      lon: -3.22682
+      nota: Extremo norte de la playa, junto al polideportivo. Coordenadas del briefing de Mundo Marino, 43° 23′ 20,83″ N · 3° 13′ 36,55″ O.
+    - nombre: La Piscina
+      lat: 43.39063
+      lon: -3.22274
+      nota: Entrante de agua junto a los restos del cargadero. Fin de la ruta corta.
+    - nombre: Restos del cargadero exterior
+      lat: 43.39081
+      lon: -3.22261
+      nota: Calzada de mampostería que anclaba el cargadero a tierra, en la punta Pepina.
+    - nombre: Ancla lítica de dos orificios
+      tipo: ancla
+      lat: 43.39052
+      lon: -3.22181
+      nota: Hallada por un club de buceo local y extraída el 28 de septiembre de 2026 a 12 m. Hoy se estabiliza en el Museo Marítimo del Cantábrico. Posición aproximada.
+  trazos:
+    - nombre: Pared hasta la piscina (aproximada)
+      puntos:
+        - [43.3891, -3.2268]
+        - [43.38899, -3.22586]
+        - [43.38911, -3.2249]
+        - [43.38926, -3.22393]
+        - [43.38953, -3.22339]
+        - [43.38985, -3.22318]
+        - [43.39012, -3.22286]
+        - [43.39035, -3.22232]
+  areas:
+    - nombre: Zona aproximada del hallazgo del ancla lítica
+      lat: 43.39052
+      lon: -3.22181
+      radio: 90
+      nota: Orientativa. La nota de Cultura dice solo «frente al cargadero de Ostende», a 12 m de profundidad.
 ---
 
 ## Cómo es
@@ -30,18 +75,120 @@ Los clubes de Castro dan 10 m de cota máxima para las rutas cortas y entre 10 y
 
 ## Las anclas y los cargaderos
 
-En la ensenada hubo dos cargaderos de mineral en voladizo. El de la punta
-Pepina, de 1898, tenía 56 m; el del interior, 48. Embarcaban el hierro que
-bajaba el ferrocarril de Traslaviña, y funcionaron hasta mediados del siglo XX:
-el grande se dejó de usar en 1966 y se desmontó en 1970. Los barcos fondeaban
-bajo ellos para cargar, y algunas anclas siguen en el fondo.
+### Por qué hay anclas aquí
+
+Castro Urdiales no tenía puerto con calado para los vapores que venían a por
+hierro, y la solución de la costa oriental de Cantabria fueron los cargaderos
+*cantilever*: un brazo metálico en voladizo sobre el agua por el que el tren
+volcaba el mineral directamente en la bodega. En la ensenada de Urdiales hubo
+dos:
+
+- **El exterior**, en la punta Pepina, de 1898: 56 m de largo, 36 de ellos en
+  voladizo, a unos 15,5 m sobre la pleamar, anclado a tierra por un puente de
+  mampostería con arco de medio punto.
+- **El interior**, en la ensenada de San Andrés: 48 m, 28 en voladizo, apoyado
+  en un escalón del acantilado sin pilar de obra. A él llegaban los barcos de
+  menos calado.
+
+Un barco que carga bajo un brazo fijo no puede moverse con el mar: tiene que
+quedarse en su sitio mientras cae el mineral, y para eso fondea. Durante casi
+setenta años (1898–1966) el fondo bajo los cargaderos fue fondeadero de
+mineraleros, y de ahí que las anclas sean varias.
+
+### Cronología
+
+| Año | Qué pasa |
+| --- | --- |
+| 74 d. C. | Castro, el *Portus Amanum*, se convierte en la colonia romana de Flavióbriga. Según la guía municipal, Ostende era su puerto comercial. |
+| 1898 | Se levanta el cargadero exterior de la punta Pepina. |
+| 1966 | Cierra el ferrocarril y el cargadero grande deja de usarse. El pequeño se había abandonado antes. |
+| 1970 | Se desmantela el cargadero grande. |
+| 1988–1991 | Se crea la playa artificial sobre el pedregal de la ensenada. |
+| 28 sep 2026 | Patrimonio extrae un ancla de piedra de 12 m, frente al cargadero. |
+
+### Dos familias de anclas
+
+**Las de piedra.** El 28 de septiembre de 2026 el Servicio de Patrimonio Cultural
+del Gobierno de Cantabria sacó del fondo, frente al cargadero y a 12 m, un ancla
+lítica que había localizado un club de buceo de Castro. Es de las de dos
+orificios (*oculi*): un tipo de origen fenicio-púnico, parecido al de las
+halladas en Galicia, pensado para embarcaciones pequeñas con un solo tripulante
+en bahías o ensenadas abrigadas. En Cantabria son raras: predominan las de tres
+agujeros y forma troncopiramidal, que evolutivamente vienen después. La nota
+oficial no la data. Está en el laboratorio del Museo Marítimo del Cantábrico,
+en proceso de estabilización antes de exponerla.
+
+Es la prueba de que la ensenada se usaba para fondear mucho antes de que
+llegara el mineral.
+
+**Las de hierro.** Son las de los mineraleros, y no hay inventario publicado:
+nadie ha dicho cuántas son, de qué tipo ni dónde está cada una. Lo que cabe
+esperar de un fondeadero que funcionó entre 1898 y 1966 son anclas de hierro o
+acero de dos clases, y distinguirlas con el foco es posible:
+
+- **Con cepo (tipo Almirantazgo).** Además del par de brazos lleva una barra
+  perpendicular a ellos, el cepo, que obliga al ancla a caer de modo que una
+  uña muerda. Se reconoce de lejos por la cruz que forman brazos y cepo.
+- **Sin cepo (tipo Hall y derivadas).** Los brazos pivotan juntos en la cabeza y
+  no hay barra: es la que se impuso en los mercantes de vapor, porque se estiba
+  en el escobén. Si ves un ancla compacta con dos uñas anchas y simétricas, es
+  esta.
+
+Partes que conviene saber nombrar cuando se anota en el cuaderno: **arganeo**
+(la argolla del extremo de la caña, donde amarraba la cadena), **caña**, **cruz**
+(donde se unen caña y brazos), **brazos** y **uñas**. Después de más de un siglo
+todo está cubierto de concreción y organismos, y la medida real de la pieza es
+menor que la que parece.
+
+### Por qué se quedaron
+
+Mundo Marino las llama «anclas perdidas». Lo que sigue es una explicación
+general para un fondeadero de roca, no un estudio de este: en lastras y grietas
+las uñas se acuñan y el ancla no sale al virar; y si el tiempo se ponía feo, lo
+más rápido era largar la cadena entera con su ancla y salir de la ensenada.
+Ninguna de las dos cosas deja constancia escrita.
+
+### Qué hacer si encuentras algo
+
+Mirar, fotografiar, anotar profundidad y compañeros, y no mover nada. La Ley
+11/1998 de Patrimonio Cultural de Cantabria obliga a comunicar un hallazgo
+casual de restos arqueológicos a la Consejería de Cultura en un plazo máximo de
+48 horas (art. 85.2). Las anclas de hierro de los cargaderos son patrimonio
+industrial más que arqueología en sentido estricto, pero la regla práctica es
+la misma, y una de piedra, como la de 2026, es justo lo que hay que avisar.
+
+### Qué queda en tierra
+
+Las estructuras metálicas de los dos cargaderos se desmantelaron, y los
+depósitos de mineral están en ruinas. A unos 400 m del final de la playa,
+siguiendo el camino de la costa, quedan el arco y la calzada de mampostería del
+exterior, junto a la piscina.
 
 ## La playa
 
 No es natural. Hasta finales de los ochenta la ensenada era un pedregal con una
-pequeña marisma; entre 1988 y 1991 se vertieron 330.580 m³ de gravilla caliza a
-lo largo de unos 750 m. El perfil es empinado, de más de 10° entre la orilla y
-la parte alta.
+pequeña marisma; entre 1988 y 1991 se vertieron 330.580 m³ de gravilla caliza
+a lo largo de unos 750 m. El perfil es empinado, de más de 10° entre la orilla
+y la parte alta.
+
+## La roca y su fauna
+
+La roca de la ensenada son calizas y margas en capas de pocos decímetros, y esas
+capas se rompen en lastras que dejan grietas y galerías debajo: el refugio que
+buscan los animales de abajo.
+
+- **[Congrio](../../especies/congrio/).** De día, con la cabeza asomando de una
+  grieta de la pared o de debajo de una lastra; de noche sale a cazar. Hay que
+  llevar foco.
+- **[Rascacio](../../especies/rascacio/).** Inmóvil sobre la roca con algas,
+  pardo y mimetizado: es el pez escorpión que corresponde a estas cotas. Ojo con
+  dónde se apoya la mano.
+- **[Cabracho](../../especies/cabracho/).** Su primo grande y rojizo, que
+  normalmente vive por debajo de los 20 m; en la ficha se explica cómo
+  distinguirlos.
+- **[Sepia](../../especies/sepia/).** Sobre todo en fondo blando, arena o grava,
+  al pie de la pared y entre las lastras; en primavera y verano se acerca a la
+  costa a desovar.
 
 ## A tener en cuenta
 
@@ -53,9 +200,19 @@ la parte alta.
 ## Fuentes
 
 - Club de Buceo Mundo Marino, [fichas de inmersión de Castro Urdiales](https://gratis-4469411.webador.es/inmersiones)
-  (planos aproximados, no topográficos).
+  (planos aproximados, no topográficos; de aquí salen las coordenadas de
+  entrada).
 - Ok Castro Dive, [Ostende. La Catedral](https://www.okcastrodive.com/courses/ostende-catedral/).
-- Ayuntamiento de Castro-Urdiales, [*Patrimonio Industrial Minero*](https://micastro.castro-urdiales.net/recursosWEB/publicaciones/folletos-digitales/patrimonio_minero.pdf).
+- Gobierno de Cantabria, [Localizada un ancla lítica en aguas de Castro Urdiales](https://www.cantabria.es/web/comunicados/w/localizada-un-ancla-l%C3%ADtica-en-aguas-de-castro-urdiales)
+  (29 de septiembre de 2026).
+- Ayuntamiento de Castro-Urdiales, [*Patrimonio Industrial Minero*](https://micastro.castro-urdiales.net/recursosWEB/publicaciones/folletos-digitales/patrimonio_minero.pdf):
+  cargaderos de Ostende y ferrocarril Castro–Traslaviña.
+- Ayuntamiento de Castro-Urdiales, [*Una vuelta por Ostende*](https://turismo.castro-urdiales.net/turcastro/rutas-para-descubrir-castro-urdiales/una-vuelta-por-Ostende):
+  el arco del cargadero y la piscina.
+- Universidad de Cantabria, [*Huellas: Castro Urdiales, villa marinera con venas de hierro*](https://web.unican.es/campuscultural/huellas/Paginas/CASTRO%20URDIALES/castro_recorrido.aspx):
+  los dos cargaderos de Urdiales, a unos 400 m del final de la playa.
+- Ley 11/1998, de 13 de octubre, de [Patrimonio Cultural de Cantabria](https://www.boe.es/buscar/act.php?id=BOE-A-1999-652),
+  arts. 85 y 95.
 - J. Elorza (2021), [«Ostende and Arrigunaga beaches…»](https://sge.usal.es/archivos/REV/34%281%29/RSGE34%281%29_p_25_35.pdf),
   *Revista de la Sociedad Geológica de España*, 34 (1).
 - Vive Castro Urdiales, [Playas en la ciudad](https://www.vivecastrourdiales.com/playas-en-la-ciudad/).
