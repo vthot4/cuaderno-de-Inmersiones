@@ -17,8 +17,6 @@ npm run check    # comprueba tipos y frontmatter
 Cada entrada es un archivo Markdown en `src/content/`. El nombre del archivo es su dirección:
 `src/content/zonas/playa-de-ostende.md` → `/zonas/playa-de-ostende/`.
 
-La ficha de `gelidium` y el artículo de `temas/` que hay ahora son de ejemplo: sirven de plantilla y se pueden borrar.
-
 ### Inmersión — `src/content/inmersiones/`
 
 ```yaml
