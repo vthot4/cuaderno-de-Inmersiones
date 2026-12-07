@@ -15,7 +15,8 @@ mapa:
     puede fijar: la entrada (coordenadas del briefing del club Mundo Marino), la piscina y los restos del cargadero
     (leídos sobre ortofoto, unos 20 m de error) y el ancla lítica que sacó Patrimonio en septiembre de 2026, que la
     nota oficial sitúa «frente al cargadero», a 12 m: el círculo es solo orientativo. La línea discontinua es la
-    pared de la ruta dibujada a ojo. No sirve para navegar.
+    ruta de La Piscina (la pared hasta la piscina), dibujada a ojo; no es la de Las Anclas, cuyo trazado no está
+    publicado y por eso no aparece. No sirve para navegar.
   puntos:
     - nombre: Entrada
       tipo: entrada
@@ -36,7 +37,7 @@ mapa:
       lon: -3.22181
       nota: Hallada por un club de buceo local y extraída el 28 de septiembre de 2026 a 12 m. Hoy se estabiliza en el Museo Marítimo del Cantábrico. Posición aproximada.
   trazos:
-    - nombre: Pared hasta la piscina (aproximada)
+    - nombre: Ruta de La Piscina (aproximada, no es la de Las Anclas)
       puntos:
         - [43.3891, -3.2268]
         - [43.38899, -3.22586]
