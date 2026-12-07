@@ -33,10 +33,16 @@ visibilidad: 8                 # opcional, metros
 hora: "10:30"                   # opcional, HH:MM entre comillas
 companero: Ana                  # opcional, compañero de inmersión
 especies: [pulpo-comun, maragota]   # opcional: nombres de archivo de especies
+perfil: [[0, 0], [2, 9], [30, 10], [43, 5], [46, 0]]   # opcional: perfil real, pares [minuto, metros]
 ---
 ```
 
-El perfil de la inmersión se dibuja solo a partir de `profundidadMax` y `duracion`; es orientativo.
+Si no pones `perfil`, el perfil se dibuja a partir de `profundidadMax` y `duracion`: es orientativo y sale con línea
+discontinua. Con `perfil` (la lista de puntos que exporta el ordenador de buceo, con los minutos crecientes) se
+dibuja el real, con línea continua, en la ficha y en las tarjetas.
+
+La ficha muestra `hora` y `companero` si los pones, y enlaza con la inmersión anterior y la siguiente. El índice
+`/inmersiones/` agrupa por año y, si hay inmersiones en más de una zona, ofrece un filtro por zona.
 
 ### Logbook — `/logbook/`
 
@@ -143,3 +149,10 @@ Con dominio propio: en `astro.config.mjs` cambia `site`, elimina `base`, y crea 
 | Texto de la portada y cotas de cada tramo | `src/pages/index.astro` |
 | Colores y tipografías | `src/styles/global.css` (variables de `:root`) |
 | Campos de cada tipo de entrada | `src/content.config.ts` |
+
+## Lo que se genera solo
+
+- `/rss.xml`: inmersiones y temas, de lo más reciente a lo más antiguo.
+- `/sitemap.xml` y `/robots.txt` (este último, en `public/`, con la dirección del sitio escrita a mano: cámbiala si
+  cambia el dominio).
+- `public/og.png`: la imagen que sale al compartir un enlace (1200 × 630).
