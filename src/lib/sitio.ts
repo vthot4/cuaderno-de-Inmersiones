@@ -34,6 +34,10 @@ export const fechaISO = (d: Date) => d.toISOString().slice(0, 10);
 
 export const decimal = (n: number) => n.toLocaleString('es-ES', { maximumFractionDigits: 1 });
 
+/** Minutos como `46 min` o `1 h 05 min`. */
+export const horasMinutos = (minutos: number) =>
+  minutos < 60 ? `${minutos} min` : `${Math.floor(minutos / 60)} h ${String(minutos % 60).padStart(2, '0')} min`;
+
 function gradosMinutos(valor: number, positivo: string, negativo: string) {
   const minutosTotales = Math.round(Math.abs(valor) * 600) / 10;
   const grados = Math.floor(minutosTotales / 60);

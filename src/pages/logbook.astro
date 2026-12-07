@@ -3,7 +3,7 @@ import '@fontsource-variable/caveat/wght.css';
 import Base from '../layouts/Base.astro';
 import Encabezado from '../components/Encabezado.astro';
 import { zonaDe } from '../lib/contenido';
-import { decimal, fecha, fechaISO, ruta } from '../lib/sitio';
+import { decimal, fecha, fechaISO, horasMinutos, ruta } from '../lib/sitio';
 import { getCollection } from 'astro:content';
 
 // Como en un logbook de papel: la más antigua arriba y las nuevas se añaden al final.
@@ -21,7 +21,7 @@ const lineas = await Promise.all(
 
 const minutos = lineas.reduce((total, { inmersion }) => total + inmersion.data.duracion, 0);
 const cotaMaxima = Math.max(0, ...lineas.map(({ inmersion }) => inmersion.data.profundidadMax));
-const horas = `${Math.floor(minutos / 60)} h ${String(minutos % 60).padStart(2, '0')} min`;
+const horas = horasMinutos(minutos);
 
 const vacio = '—';
 const columnas = ['Nº', 'Día', 'Hora', 'Zona', 'Tiempo', 'Prof. máx.', 'Visib.', 'Agua', 'Compañero'];

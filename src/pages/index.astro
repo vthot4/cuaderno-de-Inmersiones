@@ -5,13 +5,14 @@ import Profundimetro from '../components/Profundimetro.astro';
 import TarjetaEspecie from '../components/TarjetaEspecie.astro';
 import TarjetaInmersion from '../components/TarjetaInmersion.astro';
 import TarjetaZona from '../components/TarjetaZona.astro';
-import { especiesPorNombre, inmersionesRecientes, temasRecientes, zonasPorNombre } from '../lib/contenido';
-import { ruta } from '../lib/sitio';
+import { cifras, especiesDestacadas, inmersionesRecientes, temasRecientes, zonasDestacadas } from '../lib/contenido';
+import { decimal, horasMinutos, ruta } from '../lib/sitio';
 
 const inmersiones = (await inmersionesRecientes()).slice(0, 3);
-const zonas = (await zonasPorNombre()).slice(0, 3);
-const especies = (await especiesPorNombre()).slice(0, 4);
+const zonas = await zonasDestacadas(3);
+const especies = await especiesDestacadas(4);
 const temas = (await temasRecientes()).slice(0, 4);
+const total = await cifras();
 
 /** Cota del final de la página; las de cada tramo van en su `data-prof`. */
 const FONDO = 45;
@@ -46,6 +47,33 @@ const FONDO = 45;
                     <TarjetaInmersion inmersion={inmersion} />
                   </li>
                 ))}
+                {inmersiones.length > 0 && (
+                  <li class="cifras">
+                    <p class="dato">El cuaderno en cifras</p>
+                    <dl>
+                      <div>
+                        <dt class="dato">Inmersiones</dt>
+                        <dd>{total.inmersiones}</dd>
+                      </div>
+                      <div>
+                        <dt class="dato">Bajo el agua</dt>
+                        <dd>{horasMinutos(total.minutos)}</dd>
+                      </div>
+                      <div>
+                        <dt class="dato">Cota máxima</dt>
+                        <dd>{decimal(total.cotaMaxima)} m</dd>
+                      </div>
+                      <div>
+                        <dt class="dato">Zonas</dt>
+                        <dd>{total.zonas}</dd>
+                      </div>
+                      <div>
+                        <dt class="dato">Fichas de vida</dt>
+                        <dd>{total.especies}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                )}
               </ul>
             ) : (
               <p class="vacio">Todavía no hay inmersiones apuntadas.</p>
@@ -237,7 +265,7 @@ const FONDO = 45;
 
   .tramo header > span {
     grid-column: 1 / -1;
-    color: var(--laminaria);
+    color: var(--laminaria-clara);
   }
 
   .tramo h2 {
@@ -253,11 +281,42 @@ const FONDO = 45;
   }
 
   .tramo header a:hover {
-    color: var(--laminaria);
+    color: var(--laminaria-clara);
   }
 
   .temas {
     border-bottom: 1px solid rgb(251 249 242 / 0.25);
+  }
+
+  /* Panel de totales, a la manera de una cota anotada al margen del cuaderno. */
+  .cifras {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem 1.3rem;
+    border: 1px dashed rgb(251 249 242 / 0.4);
+    border-radius: 3px;
+  }
+
+  .cifras > .dato {
+    color: var(--laminaria-clara);
+  }
+
+  .cifras dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1.1rem 1.5rem;
+  }
+
+  .cifras dt {
+    opacity: 0.8;
+  }
+
+  .cifras dd {
+    margin-top: 0.15rem;
+    white-space: nowrap;
+    font: 440 clamp(1.7rem, 3vw, 2.2rem) / 1.05 var(--f-titulo);
+    letter-spacing: -0.02em;
   }
 
   @media (max-width: 36rem) {

@@ -15,6 +15,8 @@
 
   --ocle: #a3323f;
   --laminaria: #d9ad42;
+  /* Para texto pequeño sobre el agua: llega a 4,5:1 sobre --mar-1. */
+  --laminaria-clara: #f7e3a3;
 
   --f-titulo: 'Fraunces Variable', Georgia, serif;
   --f-texto: 'Newsreader Variable', Georgia, serif;

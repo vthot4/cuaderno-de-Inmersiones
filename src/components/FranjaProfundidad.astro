@@ -4,14 +4,19 @@ interface Props {
   max: number;
 }
 
-/** Metros que representa la barra completa; lo que pase de ahí se recorta. */
+/** Metros que representa la barra completa; lo que pase de ahí se recorta y la barra se dibuja abierta. */
 const ESCALA = 40;
 const { min, max } = Astro.props;
 const porcentaje = (metros: number) => (Math.min(metros, ESCALA) / ESCALA) * 100;
+const abierta = max > ESCALA;
 ---
 
 <div class="franja">
-  <span class="barra" style={`--desde:${porcentaje(min)}%;--hasta:${porcentaje(max)}%`} aria-hidden="true"></span>
+  <span
+    class:list={['barra', { abierta }]}
+    style={`--desde:${porcentaje(min)}%;--hasta:${porcentaje(max)}%`}
+    title={abierta ? `Sigue más allá de ${ESCALA} m` : undefined}
+    aria-hidden="true"></span>
   <span class="dato">{min}–{max} m</span>
 </div>
 
@@ -38,6 +43,22 @@ const porcentaje = (metros: number) => (Math.min(metros, ESCALA) / ESCALA) * 100
     inset: 0;
     background: linear-gradient(90deg, var(--mar-0), var(--mar-4));
     clip-path: inset(0 calc(100% - var(--hasta)) 0 var(--desde) round 99px);
+  }
+
+  /* Más allá de la escala: sin remate redondeado a la derecha y con una flecha. */
+  .barra.abierta::after {
+    clip-path: inset(0 0 0 var(--desde) round 99px 0 0 99px);
+  }
+
+  .barra.abierta::before {
+    content: '›';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -54%;
+    z-index: 1;
+    font: 700 1rem/1 var(--f-dato);
+    color: var(--mar-0);
   }
 
   .dato {
