@@ -176,10 +176,26 @@ exterior, junto a la piscina.
 
 ## La playa
 
-No es natural. Hasta finales de los ochenta la ensenada era un pedregal con una
-pequeña marisma; entre 1988 y 1991 se vertieron 330.580 m³ de gravilla caliza
-a lo largo de unos 750 m. El perfil es empinado, de más de 10° entre la orilla
-y la parte alta.
+No es natural. La ensenada de Urdiales no tenía arena: era un pedregal en forma de
+concha, con una pequeña marisma. Entre diciembre de 1988 y enero de 1991 se
+vertieron y nivelaron 330.580 m³ de gravilla caliza machacada, de 6 a 8 mm,
+traída de la cantera de Santullán, a lo largo de unos 750 m de costa.
+
+Treinta años después, un estudio geológico repasó cómo había envejecido:
+
+- La gravilla, que era angulosa, está ya claramente redondeada por el roce.
+- La playa se mantiene sin aportes nuevos. Funciona como una playa encajada entre
+  dos puntas de caliza, de la que el sedimento apenas escapa.
+- El perfil es empinado, de más de 10° entre la orilla y la parte alta, porque
+  mareas y temporales amontonan la gravilla arriba. Por eso se allana con
+  máquinas.
+- La carrera de marea está entre 2 y 5 m, y de ahí que la profundidad de la
+  inmersión cambie tanto de un día a otro.
+
+La roca de la ensenada son calizas y margas del Albiense inferior, en capas de
+pocos decímetros. El derrotero de masmar describe la ensenada como totalmente
+abierta al nordeste, internándose 600 m hacia el suroeste hasta la playa, con
+fondos de piedra y entre 5 y 7 m de profundidad media.
 
 ## La roca y su fauna
 
@@ -228,3 +244,7 @@ buscan los animales de abajo.
 - J. Elorza (2021), [«Ostende and Arrigunaga beaches…»](https://sge.usal.es/archivos/REV/34%281%29/RSGE34%281%29_p_25_35.pdf),
   *Revista de la Sociedad Geológica de España*, 34 (1).
 - Vive Castro Urdiales, [Playas en la ciudad](https://www.vivecastrourdiales.com/playas-en-la-ciudad/).
+- masmar, [De Castro Urdiales a Punta Sonabia – La Ballena](https://guias.masmar.net/index.php/Derroteros/C%C3%A1ntabria/De-Castro-Urdiales-a-Punta-Sonabia-%E2%80%93-La-Ballena.-Costa-Oriental-de-Cantabria):
+  la ensenada de Urdiales.
+- Ayuntamiento de Castro-Urdiales, [Guía de turismo 2022-2023](https://micastro.castro-urdiales.net/recursosWEB/publicaciones/folletos-digitales/Guia_Turismo_2022_2023.pdf):
+  Flavióbriga y el puerto de Ostende.

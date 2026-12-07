@@ -33,60 +33,20 @@ conjunto de Ostende.
 
 ## Las anclas
 
-Antes de ser playa, esto era la ensenada de Urdiales, y de aquí salía mineral de
-hierro. El ferrocarril de Traslaviña a Castro Urdiales bajaba hasta la ensenada
-el mineral de las minas Rosario, Encartada y Catalina, del grupo minero de Las
-Muñecas, y lo embarcaba en dos cargaderos en voladizo, de tipo *cantilever*:
-
-- **El exterior**, en la punta Pepina, levantado en 1898: 56 m de largo, 36 de
-  ellos volando sobre el agua, a 15,5 m de altura en pleamar.
-- **El interior**, dentro de la ensenada de San Andrés: 48 m, 28 en voladizo,
-  apoyado directamente en un escalón del acantilado, sin pilar de obra. Hasta
-  él entraban los barcos de menos calado.
-
-Los barcos fondeaban para mantenerse en posición bajo el brazo del cargadero
-mientras caía el mineral, y algunas de aquellas anclas se quedaron en el fondo.
-Son las que se ven hoy, a unos 10 m, entre las lastras.
-
-El cargadero grande dejó de usarse en 1966, el mismo año en que cerró el
-ferrocarril, y se desmontó cuatro años después; el pequeño se había abandonado
-antes. En tierra solo quedan las ruinas de los depósitos de mineral.
+La historia de los cargaderos de Urdiales, los tipos de ancla que cabe encontrar y
+cómo distinguirlas están en [la ficha de la zona](../../zonas/playa-de-ostende/#las-anclas-y-los-cargaderos),
+con su mapa. Un dato de contexto: cinco días antes de esta inmersión, el 28 de
+septiembre, el Servicio de Patrimonio Cultural de Cantabria había sacado del
+fondo, frente al cargadero y a 12 m, un ancla de piedra de dos orificios.
 
 > No hay que confundir esta inmersión con *Las Anclas* de Buey Malo, también en
 > Castro: aquella es de barco, profunda y para buceadores avanzados.
-
-## La playa
-
-La playa de Ostende es artificial. La ensenada de Urdiales no tenía arena: era
-un pedregal en forma de concha, con una pequeña marisma. Entre diciembre de 1988
-y enero de 1991 se vertieron y nivelaron 330.580 m³ de gravilla caliza
-machacada, de 6 a 8 mm, traída de la cantera de Santullán, a lo largo de unos
-750 m de costa.
-
-Treinta años después, un estudio geológico repasó cómo había envejecido:
-
-- La gravilla, que era angulosa, está ya claramente redondeada por el roce.
-- La playa se mantiene sin aportes nuevos. Funciona como una playa encajada
-  entre dos puntas de caliza, de la que el sedimento apenas escapa.
-- El perfil es empinado, de más de 10° entre la orilla y la parte alta, porque
-  mareas y temporales amontonan la gravilla arriba. Por eso se allana con
-  máquinas.
-- La carrera de marea está entre 2 y 5 m, y de ahí que la profundidad de la
-  inmersión cambie tanto de un día a otro.
-
-La roca de la ensenada son calizas y margas del Albiense inferior, en capas de
-pocos decímetros. Y el sitio viene de lejos: según la guía municipal, la
-Flavióbriga romana tenía en Ostende su puerto comercial.
 
 ## Fuentes
 
 - Club de Buceo Mundo Marino, [fichas de inmersión de Castro Urdiales](https://gratis-4469411.webador.es/inmersiones):
   recorrido, cotas y acceso de *Las Anclas (Ostende)*. Sus planos son
   aproximados, no topográficos.
-- Ok Castro Dive, [Ostende. La Catedral](https://www.okcastrodive.com/courses/ostende-catedral/).
-- Ayuntamiento de Castro-Urdiales, [*Patrimonio Industrial Minero*](https://micastro.castro-urdiales.net/recursosWEB/publicaciones/folletos-digitales/patrimonio_minero.pdf):
-  cargaderos de Ostende y ferrocarril Castro-Traslaviña.
-- J. Elorza (2021), [«Ostende and Arrigunaga beaches…»](https://sge.usal.es/archivos/REV/34%281%29/RSGE34%281%29_p_25_35.pdf),
-  *Revista de la Sociedad Geológica de España*, 34 (1): la playa artificial y su
-  perfil.
-- Ayuntamiento de Castro-Urdiales, [Guía de turismo 2022-2023](https://micastro.castro-urdiales.net/recursosWEB/publicaciones/folletos-digitales/Guia_Turismo_2022_2023.pdf).
+- Ok Castro Dive, [Ostende. La Catedral](https://www.okcastrodive.com/courses/ostende-catedral/)
+  y [Buey Malo. Las Anclas](https://www.okcastrodive.com/courses/buey-malo-las-anclas/).
+- Gobierno de Cantabria, [Localizada un ancla lítica en aguas de Castro Urdiales](https://www.cantabria.es/web/comunicados/w/localizada-un-ancla-l%C3%ADtica-en-aguas-de-castro-urdiales).
