@@ -11,12 +11,13 @@ fauna: [congrio, rascacio, cabracho, sepia]
 mapa:
   titulo: Mapa de las anclas
   nota: >-
-    Las posiciones de las anclas de hierro no están publicadas, así que no hay marcadores de ellas. Lo que sí se
-    puede fijar: la entrada (coordenadas del briefing del club Mundo Marino), la piscina y los restos del cargadero
-    (leídos sobre ortofoto, unos 20 m de error) y el ancla lítica que sacó Patrimonio en septiembre de 2026, que la
-    nota oficial sitúa «frente al cargadero», a 12 m: el círculo es solo orientativo. La línea discontinua es la
-    ruta de La Piscina (la pared hasta la piscina), dibujada a ojo; no es la de Las Anclas, cuyo trazado no está
-    publicado y por eso no aparece. No sirve para navegar.
+    No hay posiciones publicadas de cada ancla de hierro, así que no puedo marcarlas una a una. Sí hay una referencia
+    general: el centro Buceo Ostende las sitúa «al noroeste de la ensenada de Urdiales», a unos 12 m, junto a restos del
+    cargadero; el círculo grande es esa zona, muy aproximada. También se fijan la entrada (coordenadas del briefing
+    del club Mundo Marino), la piscina y los restos del cargadero (leídos sobre ortofoto, unos 20 m de error) y el
+    ancla lítica que sacó Patrimonio en septiembre de 2026, que la nota oficial sitúa «frente al cargadero», a 12 m.
+    La línea discontinua es la ruta de La Piscina (la pared hasta la piscina), dibujada a ojo; no es la de Las Anclas,
+    cuyo trazado no está publicado. No sirve para navegar.
   puntos:
     - nombre: Entrada
       tipo: entrada
@@ -53,6 +54,11 @@ mapa:
       lon: -3.22181
       radio: 90
       nota: Orientativa. La nota de Cultura dice solo «frente al cargadero de Ostende», a 12 m de profundidad.
+    - nombre: Zona aproximada de las anclas de hierro
+      lat: 43.3896
+      lon: -3.223
+      radio: 150
+      nota: Muy aproximada. Buceo Ostende dice «al noroeste de la ensenada de Urdiales», con grandes anclas y restos del cargadero, a 12 m. No hay posiciones individuales publicadas.
 ---
 
 ## Cómo es
@@ -123,9 +129,12 @@ Es la prueba de que la ensenada se usaba para fondear mucho antes de que
 llegara el mineral.
 
 **Las de hierro.** Son las de los mineraleros, y no hay inventario publicado:
-nadie ha dicho cuántas son, de qué tipo ni dónde está cada una. Lo que cabe
-esperar de un fondeadero que funcionó entre 1898 y 1966 son anclas de hierro o
-acero de dos clases, y distinguirlas con el foco es posible:
+nadie ha dicho cuántas son, de qué tipo ni dónde está cada una. El centro Buceo
+Ostende habla de «grandes anclas» al noroeste de la ensenada, a 12 m, que
+«aún señalan el lugar donde los barcos atracaban», y de restos de la estructura
+del cargadero cubiertos de vida marina. Lo que cabe esperar de un fondeadero que
+funcionó entre 1898 y 1966 son anclas de hierro o acero de dos clases, y
+distinguirlas con el foco es posible:
 
 - **Con cepo (tipo Almirantazgo).** Además del par de brazos lleva una barra
   perpendicular a ellos, el cepo, que obliga al ancla a caer de modo que una
@@ -204,6 +213,8 @@ buscan los animales de abajo.
   (planos aproximados, no topográficos; de aquí salen las coordenadas de
   entrada).
 - Ok Castro Dive, [Ostende. La Catedral](https://www.okcastrodive.com/courses/ostende-catedral/).
+- Buceo Ostende, [Inmersiones](https://buceoostende.com/inmersiones/): «Las anclas»
+  (hasta 12 m, nivel básico, desde tierra) y «Ensenada de Urdiales».
 - Gobierno de Cantabria, [Localizada un ancla lítica en aguas de Castro Urdiales](https://www.cantabria.es/web/comunicados/w/localizada-un-ancla-l%C3%ADtica-en-aguas-de-castro-urdiales)
   (29 de septiembre de 2026).
 - Ayuntamiento de Castro-Urdiales, [*Patrimonio Industrial Minero*](https://micastro.castro-urdiales.net/recursosWEB/publicaciones/folletos-digitales/patrimonio_minero.pdf):
