@@ -1,14 +1,17 @@
 ---
 import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/fraunces/opsz-italic.css';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
 import '@fontsource/dm-mono/latin-400.css';
 import '@fontsource/dm-mono/latin-500.css';
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import { SITIO, ruta } from '../lib/sitio';
+// Las dos tipografías de lectura se precargan para que el texto no salte al llegar.
+import newsreader from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 
 interface Props {
   titulo?: string;
@@ -20,6 +23,7 @@ interface Props {
 const { titulo, descripcion = SITIO.descripcion, portada = false } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · ${SITIO.titulo}` : SITIO.titulo;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagenSocial = new URL(ruta('/og.png'), Astro.site);
 ---
 
 <!doctype html>
@@ -30,6 +34,10 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
+    <link rel="preload" as="font" type="font/woff2" href={newsreader} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fraunces} crossorigin />
+    <link rel="alternate" type="application/rss+xml" title={SITIO.titulo} href={ruta('/rss.xml')} />
+    <link rel="sitemap" href={ruta('/sitemap.xml')} />
     <link rel="icon" type="image/png" href={ruta('/favicon.png')} />
     <link rel="apple-touch-icon" href={ruta('/apple-touch-icon.png')} />
     <meta name="theme-color" content="#f3efe4" />
@@ -39,6 +47,11 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content={imagenSocial} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cuaderno de inmersiones: el titular a medio sumergir en el mar" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class:list={{ portada }}>
     <a class="saltar" href="#contenido">Saltar al contenido</a>

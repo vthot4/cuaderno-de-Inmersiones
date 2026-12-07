@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vthot4.github.io/cuaderno-de-Inmersiones/sitemap.xml
