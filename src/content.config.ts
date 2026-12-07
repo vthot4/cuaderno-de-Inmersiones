@@ -77,6 +77,14 @@ const inmersiones = defineCollection({
       visibilidad: z.number().min(0).optional(),
       hora: z.string().regex(/^\d{1,2}:\d{2}$/, 'La hora va como HH:MM, por ejemplo "10:30"').optional(),
       companero: z.string().optional(),
+      /** Perfil real del ordenador de buceo, en pares [minuto, metros] con los minutos crecientes. */
+      perfil: z
+        .array(z.tuple([z.number().min(0), z.number().min(0)]))
+        .min(2)
+        .refine((puntos) => puntos.every(([minuto], i) => i === 0 || minuto > puntos[i - 1][0]), {
+          message: 'Los minutos del perfil deben ir en orden creciente',
+        })
+        .optional(),
       especies: z.array(reference('especies')).default([]),
       imagen: z.object({ src: image(), alt: z.string() }).optional(),
     }),

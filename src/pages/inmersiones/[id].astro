@@ -10,12 +10,18 @@ import { especiesDe, zonaDe } from '../../lib/contenido';
 import { decimal, diaMes, fecha, ruta } from '../../lib/sitio';
 
 export async function getStaticPaths() {
-  const inmersiones = await getCollection('inmersiones');
-  return inmersiones.map((inmersion) => ({ params: { id: inmersion.id }, props: { inmersion } }));
+  const cronologicas = (await getCollection('inmersiones')).sort(
+    (a, b) => a.data.fecha.valueOf() - b.data.fecha.valueOf() || a.id.localeCompare(b.id),
+  );
+  return cronologicas.map((inmersion, i) => ({
+    params: { id: inmersion.id },
+    props: { inmersion, anterior: cronologicas[i - 1], siguiente: cronologicas[i + 1] },
+  }));
 }
 
-const { inmersion } = Astro.props;
-const { titulo, resumen, numero, profundidadMax, duracion, temperatura, visibilidad, imagen } = inmersion.data;
+const { inmersion, anterior, siguiente } = Astro.props;
+const { titulo, resumen, numero, profundidadMax, duracion, temperatura, visibilidad, hora, companero, perfil, imagen } =
+  inmersion.data;
 const dia = fecha(inmersion.data.fecha);
 const zona = await zonaDe(inmersion);
 const especies = await especiesDe(inmersion);
@@ -40,6 +46,22 @@ const { Content } = await render(inmersion);
       <dl class="ficha">
         <dt>Zona</dt>
         <dd><a href={ruta(`/zonas/${zona.id}/`)}>{zona.data.nombre}</a></dd>
+        {
+          hora && (
+            <>
+              <dt>Hora</dt>
+              <dd>{hora}</dd>
+            </>
+          )
+        }
+        {
+          companero && (
+            <>
+              <dt>Compañero</dt>
+              <dd>{companero}</dd>
+            </>
+          )
+        }
         <dt>Profundidad máx.</dt>
         <dd>{decimal(profundidadMax)} m</dd>
         <dt>Tiempo</dt>
@@ -61,7 +83,7 @@ const { Content } = await render(inmersion);
           )
         }
       </dl>
-      <PerfilInmersion profundidadMax={profundidadMax} duracion={duracion} />
+      <PerfilInmersion profundidadMax={profundidadMax} duracion={duracion} perfil={perfil} />
     </section>
 
     {imagen && <Image class="foto" src={imagen.src} alt={imagen.alt} width={1400} />}
@@ -82,6 +104,27 @@ const { Content } = await render(inmersion);
             ))}
           </ul>
         </section>
+      )
+    }
+
+    {
+      (anterior || siguiente) && (
+        <nav class="vecinas" aria-label="Otras inmersiones">
+          {anterior ? (
+            <a class="anterior" href={ruta(`/inmersiones/${anterior.id}/`)}>
+              <span class="dato">← Anterior · {fecha(anterior.data.fecha)}</span>
+              <span class="titulo">{anterior.data.titulo}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {siguiente && (
+            <a class="siguiente" href={ruta(`/inmersiones/${siguiente.id}/`)}>
+              <span class="dato">Siguiente · {fecha(siguiente.data.fecha)} →</span>
+              <span class="titulo">{siguiente.data.titulo}</span>
+            </a>
+          )}
+        </nav>
       )
     }
   </div>
@@ -125,5 +168,45 @@ const { Content } = await render(inmersion);
 
   .texto {
     padding-bottom: 4rem;
+  }
+
+  .vecinas {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .vecinas {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .vecinas a {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem 1.25rem 1.1rem;
+    border: 1px solid var(--linea);
+    border-radius: 3px;
+    background: var(--espuma);
+    text-decoration: none;
+    transition: transform 0.25s ease;
+  }
+
+  .vecinas a:hover,
+  .vecinas a:focus-visible {
+    transform: translateY(-3px);
+  }
+
+  .vecinas .siguiente {
+    text-align: right;
+  }
+
+  .vecinas .dato {
+    color: var(--tinta-suave);
+  }
+
+  .vecinas .titulo {
+    font: 500 1.35rem/1.15 var(--f-titulo);
   }
 </style>

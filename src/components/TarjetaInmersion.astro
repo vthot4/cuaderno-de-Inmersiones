@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { inmersion } = Astro.props;
-const { titulo, resumen, profundidadMax, duracion, temperatura } = inmersion.data;
+const { titulo, resumen, profundidadMax, duracion, temperatura, perfil } = inmersion.data;
 const zona = await zonaDe(inmersion);
 ---
 
@@ -22,7 +22,7 @@ const zona = await zonaDe(inmersion);
     <p class="resumen">{resumen}</p>
   </div>
   <div class="registro">
-    <PerfilInmersion profundidadMax={profundidadMax} duracion={duracion} compacto />
+    <PerfilInmersion profundidadMax={profundidadMax} duracion={duracion} perfil={perfil} compacto />
     <p class="dato">
       {decimal(profundidadMax)} m · {duracion} min{temperatura !== undefined && ` · ${decimal(temperatura)} °C`}
     </p>
