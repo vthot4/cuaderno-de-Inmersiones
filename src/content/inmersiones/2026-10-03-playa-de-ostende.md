@@ -3,6 +3,7 @@ titulo: Inmersión en Ostende
 resumen: Las anclas de la ensenada de Urdiales, lo que queda bajo el agua de cuando aquí se embarcaba mineral de hierro.
 fecha: 2026-10-03
 zona: playa-de-ostende
+numero: 1
 profundidadMax: 10
 duracion: 46
 especies: [pulpo-comun, maragota]
