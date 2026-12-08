@@ -207,6 +207,69 @@ a.hoja:focus-visible {
   text-underline-offset: 0.2em;
 }
 
+/* Aviso corto de peligro: espinas venenosas, mordedura… */
+.peligro {
+  --peligro: var(--ocle);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  width: fit-content;
+  padding: 0.2rem 0.55rem 0.2rem 0.3rem;
+  border: 1px solid var(--peligro);
+  border-radius: 2px;
+  font: 600 0.75rem / 1.2 var(--f-dato);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--peligro);
+}
+
+.peligro::before {
+  content: '!';
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  background: var(--peligro);
+  font-weight: 700;
+  color: var(--espuma);
+}
+
+/* Etiquetas de un tema: píldoras que enlazan a su página. */
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas a {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--tinta);
+  border-radius: 99px;
+  font: 0.8125rem var(--f-dato);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.etiquetas a:hover,
+.etiquetas a:focus-visible,
+.etiquetas a[aria-current='page'] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.etiquetas .cuenta {
+  margin-left: 0.4em;
+  opacity: 0.6;
+}
+
 /* Texto largo de las entradas. */
 .prosa {
   max-width: 38rem;
@@ -258,6 +321,119 @@ a.hoja:focus-visible {
   font: 0.85em var(--f-dato);
 }
 
+/* Tablas: se desplazan dentro de su caja cuando no caben. */
+.prosa .tabla {
+  overflow-x: auto;
+  border-top: 2px solid var(--tinta);
+  border-bottom: 1px solid var(--tinta);
+}
+
+.prosa .tabla:focus-visible {
+  outline: 2px solid var(--ocle);
+  outline-offset: 2px;
+}
+
+.prosa table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.prosa th,
+.prosa td {
+  padding: 0.55rem 0.9rem 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prosa th {
+  border-bottom: 1px solid var(--tinta);
+  font: 600 0.75rem / 1.3 var(--f-dato);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+  color: var(--tinta-suave);
+}
+
+.prosa td {
+  border-bottom: 1px solid var(--linea);
+}
+
+.prosa tr:last-child td {
+  border-bottom: 0;
+}
+
+.prosa th:last-child,
+.prosa td:last-child {
+  padding-right: 0.4rem;
+}
+
+/* Columnas numéricas (el procesador alinea con `style="text-align: right"`): la cifra y su unidad no se parten;
+   si no cabe, la tabla se desplaza. */
+.prosa :is(th, td)[style*='text-align: right'] {
+  white-space: nowrap;
+}
+
+.prosa td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Fórmula en su propia línea. */
+.prosa .formula {
+  padding-block: 0.3em;
+  font: italic 1.5rem / 1.4 var(--f-titulo);
+  text-align: center;
+}
+
+.prosa .formula sub,
+.prosa .formula sup {
+  font-size: 0.65em;
+}
+
+/* Enlace a un encabezado: solo la almohadilla, al pasar el ratón o con el teclado. */
+.prosa :is(h2, h3) {
+  position: relative;
+}
+
+.prosa a.ancla {
+  position: absolute;
+  right: 100%;
+  padding-right: 0.35em;
+  font: 400 0.8em var(--f-dato);
+  text-decoration: none;
+  color: var(--ocle);
+  opacity: 0;
+}
+
+.prosa a.ancla::before {
+  content: '#';
+}
+
+.prosa a.ancla:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) and (min-width: 48rem) {
+  .prosa :is(h2, h3):hover > a.ancla {
+    opacity: 0.7;
+  }
+}
+
+/* Las fuentes cierran cada ficha: más compactas que el texto. */
+.prosa h2#fuentes {
+  font-size: 1.2rem;
+}
+
+.prosa h2#fuentes + ul {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+  overflow-wrap: anywhere;
+}
+
 .foto {
   width: 100%;
   border-radius: 3px;
@@ -266,6 +442,8 @@ a.hoja:focus-visible {
 /* Entrada con columna lateral. */
 .columnas {
   display: grid;
+  /* `minmax(0, 1fr)` evita que una tabla ancha ensanche la columna y con ella la página. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
   padding-block: 2.5rem 4rem;
 }

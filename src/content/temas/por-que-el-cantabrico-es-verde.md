@@ -7,13 +7,17 @@ etiquetas: [luz, agua, fitoplancton]
 
 ## El agua se come los colores, y empieza por el rojo
 
-Un rayo de luz que baja por el agua pierde intensidad según I = I₀ · e^(−a·z),
-donde a es el coeficiente de absorción a esa longitud de onda y z la
-profundidad. En el agua más limpia que existe, la pura, a es mínimo en el azul
-y crece hacia el rojo. Con las medidas de Pope y Fry (1997):
+Un rayo de luz que baja por el agua pierde intensidad según
 
-| Color | Longitud de onda | a (m⁻¹) | Distancia en que la luz cae a 1/e (37 %) | A 5 m queda | A 10 m queda | A 15 m queda |
-| --- | --- | --- | --- | --- | --- | --- |
+<p class="formula"><var>I</var> = <var>I</var><sub>0</sub> · e<sup>−<var>a</var>·<var>z</var></sup></p>
+
+donde *a* es el coeficiente de absorción a esa longitud de onda y *z* la
+profundidad. En el agua más limpia que existe, la pura, *a* es mínimo en el azul
+y crece hacia el rojo. Con las medidas de Pope y Fry (1997), y con la luz que
+queda a cada cota expresada en porcentaje de la que entra por la superficie:
+
+| Color | Onda | *a* (m⁻¹) | Dist. a 1/e (37 %) | 5 m | 10 m | 15 m |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Azul | 440 nm | 0,006 | 159 m | 97 % | 94 % | 91 % |
 | Azul verdoso | 500 nm | 0,020 | 49 m | 90 % | 82 % | 74 % |
 | Verde | 550 nm | 0,057 | 18 m | 75 % | 57 % | 43 % |
@@ -26,7 +30,9 @@ parece parda a quince metros: de la luz roja que llega a la superficie queda
 menos del 1 % para reflejar, aunque el agua fuera perfecta.
 
 Y la del Cantábrico no lo es. Estos números son un límite superior; todo lo que
-hay en el agua además de agua absorbe y dispersa más.
+hay en el agua además de agua absorbe y dispersa más. Lo mismo les pasa a las
+algas rojas, como el [ocle](../../especies/ocle/): a esa cota se ven oscuras,
+aunque a la luz de un foco recuperen el color.
 
 ## Qué hay en el agua además de agua
 
@@ -107,7 +113,7 @@ floraciones de primavera y otoño, no es de ellas.
   absorbe. A más distancia al objeto, menos rojo vuelve.
 - **El verde y el azul sí llegan lejos,** y por eso en la foto con luz natural a
   esas cotas todo sale verdoso.
-- **Anotar la visibilidad** en el logbook, sin más, es un dato de calidad óptica
+- **Anotar la visibilidad** en el [logbook](../../logbook/), sin más, es un dato de calidad óptica
   del agua. Con los años, la serie de un mismo sitio dice más que una cifra suelta.
 
 ## Fuentes
