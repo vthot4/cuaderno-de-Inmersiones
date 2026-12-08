@@ -6,13 +6,15 @@ import TarjetaEspecie from '../components/TarjetaEspecie.astro';
 import TarjetaInmersion from '../components/TarjetaInmersion.astro';
 import TarjetaZona from '../components/TarjetaZona.astro';
 import { cifras, especiesDestacadas, inmersionesRecientes, temasRecientes, zonasDestacadas } from '../lib/contenido';
-import { decimal, horasMinutos, ruta } from '../lib/sitio';
+import { decimal, ruta } from '../lib/sitio';
 
 const inmersiones = (await inmersionesRecientes()).slice(0, 3);
 const zonas = await zonasDestacadas(3);
 const especies = await especiesDestacadas(4);
 const temas = (await temasRecientes()).slice(0, 4);
 const total = await cifras();
+const horas = Math.floor(total.minutos / 60);
+const minutos = total.minutos % 60;
 
 /** Cota del final de la página; las de cada tramo van en su `data-prof`. */
 const FONDO = 45;
@@ -57,11 +59,23 @@ const FONDO = 45;
                       </div>
                       <div>
                         <dt class="dato">Bajo el agua</dt>
-                        <dd>{horasMinutos(total.minutos)}</dd>
+                        <dd>
+                          {horas > 0 && (
+                            <>
+                              {horas}
+                              <small>h</small>{' '}
+                            </>
+                          )}
+                          {horas > 0 ? String(minutos).padStart(2, '0') : minutos}
+                          <small>min</small>
+                        </dd>
                       </div>
                       <div>
                         <dt class="dato">Cota máxima</dt>
-                        <dd>{decimal(total.cotaMaxima)} m</dd>
+                        <dd>
+                          {decimal(total.cotaMaxima)}
+                          <small>m</small>
+                        </dd>
                       </div>
                       <div>
                         <dt class="dato">Zonas</dt>
@@ -317,6 +331,13 @@ const FONDO = 45;
     white-space: nowrap;
     font: 440 clamp(1.7rem, 3vw, 2.2rem) / 1.05 var(--f-titulo);
     letter-spacing: -0.02em;
+  }
+
+  .cifras dd small {
+    margin-left: 0.2em;
+    font-size: 0.5em;
+    letter-spacing: 0.02em;
+    opacity: 0.8;
   }
 
   @media (max-width: 36rem) {

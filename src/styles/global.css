@@ -377,8 +377,8 @@ a.hoja:focus-visible {
 }
 
 .prosa td:first-child {
+  min-width: 6rem;
   font-weight: 600;
-  white-space: nowrap;
 }
 
 /* Fórmula en su propia línea. */
