@@ -28,7 +28,7 @@ se reduce a placas microscópicas dentro de la pared del cuerpo.
 
 ## Las de Ostende
 
-El 9 de diciembre de 2026, en [Ostende](../../inmersiones/2026-12-09-playa-de-ostende/),
+El 8 de diciembre de 2026, en [Ostende](../../inmersiones/2026-12-08-playa-de-ostende/),
 vimos pepinos de mar sin más detalle: sin foto, sin color, sin tamaño. Por eso
 esta es una ficha de grupo: no puedo decir de qué especie eran.
 

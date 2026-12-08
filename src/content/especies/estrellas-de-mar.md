@@ -30,7 +30,7 @@ regenera.
 
 ## Las de Ostende
 
-El 9 de diciembre de 2026, en [Ostende](../../inmersiones/2026-12-09-playa-de-ostende/),
+El 8 de diciembre de 2026, en [Ostende](../../inmersiones/2026-12-08-playa-de-ostende/),
 anoté «estrellas de mar blanquiazules» y nada más: ni foto, ni número de brazos,
 ni tamaño. Por eso esta es una ficha de grupo y no de una especie: no puedo
 decir cuál era.

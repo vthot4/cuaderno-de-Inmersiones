@@ -1,7 +1,7 @@
 ---
 titulo: Vuelta al agua en Ostende
 resumen: Primera inmersión tras dos meses en seco, con el agua a 15 °C, poca visibilidad, estrellas de mar y pepinos de mar.
-fecha: 2026-12-09
+fecha: 2026-12-08
 zona: playa-de-ostende
 numero: 2
 profundidadMax: 10
