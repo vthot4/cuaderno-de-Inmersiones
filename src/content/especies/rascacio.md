@@ -5,6 +5,9 @@ tipo: fauna
 grupo: Peces · escorpénidos
 resumen: El pez escorpión de la roca somera. Pardo, inmóvil y tan bien camuflado que se pisa antes de verlo.
 profundidad: { min: 5, max: 20 }
+tamano: 22–25 cm; hasta 30 cm
+peligro: Espinas venenosas
+relacionadas: [cabracho]
 ---
 
 ## Cómo reconocerlo

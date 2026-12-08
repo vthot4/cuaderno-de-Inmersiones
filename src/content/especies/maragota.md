@@ -5,6 +5,9 @@ tipo: fauna
 grupo: Peces · lábridos
 resumen: El lábrido grande de los fondos de roca y algas. Nace hembra, vive décadas y no hay dos del mismo color.
 profundidad: { min: 2, max: 30 }
+nombresPopulares: [Durdo]
+tamano: 30–40 cm; hasta 65 cm
+relacionadas: [ocle]
 ---
 
 ## Cómo reconocerla

@@ -6,10 +6,12 @@ import { ruta } from '../lib/sitio';
 
 interface Props {
   especie: CollectionEntry<'especies'>;
+  /** Oculta el tipo («fauna», «flora») cuando la tarjeta ya cuelga de un título que lo dice. */
+  sinTipo?: boolean;
 }
 
-const { especie } = Astro.props;
-const { nombre, cientifico, tipo, grupo, profundidad, imagen } = especie.data;
+const { especie, sinTipo = false } = Astro.props;
+const { nombre, cientifico, tipo, grupo, profundidad, peligro, imagen } = especie.data;
 ---
 
 <a class="hoja" href={ruta(`/especies/${especie.id}/`)}>
@@ -25,14 +27,28 @@ const { nombre, cientifico, tipo, grupo, profundidad, imagen } = especie.data;
     }
   </div>
   <div class="cuerpo">
-    <p class="dato">{tipo} · {grupo}</p>
+    <p class="dato">{sinTipo ? grupo : `${tipo} · ${grupo}`}</p>
     <h3>{nombre}</h3>
     <p class="cientifico">{cientifico}</p>
-    {profundidad && <FranjaProfundidad {...profundidad} />}
+    {
+      (peligro || profundidad) && (
+        <div class="pie">
+          {peligro && <p class="peligro">{peligro}</p>}
+          {profundidad && <FranjaProfundidad {...profundidad} />}
+        </div>
+      )
+    }
   </div>
 </a>
 
 <style>
+  .pie {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
   /* Sin foto, la lámina dibuja curvas de nivel con el nombre científico encima. */
   .lamina {
     display: grid;

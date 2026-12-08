@@ -4,8 +4,10 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Encabezado from '../../components/Encabezado.astro';
 import FranjaProfundidad from '../../components/FranjaProfundidad.astro';
+import TarjetaEspecie from '../../components/TarjetaEspecie.astro';
 import TarjetaInmersion from '../../components/TarjetaInmersion.astro';
-import { inmersionesRecientes } from '../../lib/contenido';
+import TarjetaZona from '../../components/TarjetaZona.astro';
+import { especiesRelacionadas, inmersionesRecientes, zonasDondeSeVe } from '../../lib/contenido';
 
 export async function getStaticPaths() {
   const especies = await getCollection('especies');
@@ -13,15 +15,30 @@ export async function getStaticPaths() {
 }
 
 const { especie } = Astro.props;
-const { nombre, cientifico, tipo, grupo, resumen, profundidad, imagen } = especie.data;
+const { nombre, cientifico, tipo, grupo, resumen, profundidad, nombresPopulares, tamano, peligro, estado, imagen } =
+  especie.data;
 
-const inmersiones = (await inmersionesRecientes()).filter(({ data }) =>
-  data.especies.some(({ id }) => id === especie.id),
-);
+const [zonas, relacionadas, inmersiones] = await Promise.all([
+  zonasDondeSeVe(especie),
+  especiesRelacionadas(especie),
+  inmersionesRecientes().then((todas) =>
+    todas.filter(({ data }) => data.especies.some(({ id }) => id === especie.id)),
+  ),
+]);
 const { Content } = await render(especie);
+
+// Datos estructurados para buscadores: la especie como taxón.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Taxon',
+  name: cientifico,
+  alternateName: [nombre, ...nombresPopulares],
+  taxonRank: 'species',
+  description: resumen,
+};
 ---
 
-<Base titulo={`${nombre} (${cientifico})`} descripcion={resumen}>
+<Base titulo={`${nombre} (${cientifico})`} descripcion={resumen} jsonLd={jsonLd}>
   <Encabezado sobre={`${tipo} · ${grupo}`} titulo={nombre} resumen={resumen}>
     <p slot="subtitulo" class="cientifico binomio">{cientifico}</p>
   </Encabezado>
@@ -33,11 +50,36 @@ const { Content } = await render(especie);
       </article>
       <aside>
         {imagen && <Image class="foto" src={imagen.src} alt={imagen.alt} width={800} />}
+        {peligro && <p class="peligro">{peligro}</p>}
         <dl class="ficha">
           <dt>Nombre científico</dt>
           <dd class="cientifico">{cientifico}</dd>
           <dt>Grupo</dt>
           <dd>{grupo}</dd>
+          {
+            nombresPopulares.length > 0 && (
+              <>
+                <dt>También</dt>
+                <dd>{nombresPopulares.join(', ')}</dd>
+              </>
+            )
+          }
+          {
+            tamano && (
+              <>
+                <dt>Talla</dt>
+                <dd>{tamano}</dd>
+              </>
+            )
+          }
+          {
+            estado && (
+              <>
+                <dt>Estado</dt>
+                <dd>{estado}</dd>
+              </>
+            )
+          }
         </dl>
         {
           profundidad && (
@@ -51,6 +93,21 @@ const { Content } = await render(especie);
     </div>
 
     {
+      zonas.length > 0 && (
+        <section class="bloque">
+          <h2>Zonas donde se ve</h2>
+          <ul class="rejilla ancha">
+            {zonas.map((zona) => (
+              <li>
+                <TarjetaZona zona={zona} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
       inmersiones.length > 0 && (
         <section class="bloque">
           <h2>Inmersiones donde aparece</h2>
@@ -58,6 +115,21 @@ const { Content } = await render(especie);
             {inmersiones.map((inmersion) => (
               <li>
                 <TarjetaInmersion inmersion={inmersion} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      relacionadas.length > 0 && (
+        <section class="bloque">
+          <h2>Ver también</h2>
+          <ul class="rejilla">
+            {relacionadas.map((otra) => (
+              <li>
+                <TarjetaEspecie especie={otra} />
               </li>
             ))}
           </ul>

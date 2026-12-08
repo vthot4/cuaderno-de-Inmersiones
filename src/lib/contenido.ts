@@ -1,4 +1,5 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { slugEtiqueta } from './sitio';
 
 const porFecha = <T extends { data: { fecha: Date } }>(a: T, b: T) =>
   b.data.fecha.valueOf() - a.data.fecha.valueOf();
@@ -89,4 +90,48 @@ export async function cifras() {
     zonas: zonas.length,
     especies: especies.length,
   };
+}
+
+/** Zonas que declaran la especie entre sus habituales. */
+export async function zonasDondeSeVe(especie: CollectionEntry<'especies'>) {
+  return (await zonasPorNombre()).filter(({ data }) => data.fauna.some(({ id }) => id === especie.id));
+}
+
+/** Fichas que la especie declara como relacionadas, con la misma comprobación que `zonaDe`. */
+export async function especiesRelacionadas(especie: CollectionEntry<'especies'>) {
+  return Promise.all(
+    especie.data.relacionadas.map(async (referencia) => {
+      const relacionada = await getEntry(referencia);
+      if (!relacionada) {
+        throw new Error(`La especie «${especie.id}» cita una relacionada que no existe: «${referencia.id}».`);
+      }
+      return relacionada;
+    }),
+  );
+}
+
+/** Etiquetas de los temas con su dirección y sus temas, de más a menos usada. Dos grafías que dan el mismo slug cuentan como una. */
+export async function etiquetasDeTemas() {
+  const etiquetas = new Map<string, { slug: string; etiqueta: string; temas: CollectionEntry<'temas'>[] }>();
+  for (const tema of await temasRecientes()) {
+    for (const etiqueta of tema.data.etiquetas) {
+      const slug = slugEtiqueta(etiqueta);
+      const actual = etiquetas.get(slug) ?? { slug, etiqueta, temas: [] };
+      actual.temas.push(tema);
+      etiquetas.set(slug, actual);
+    }
+  }
+  return [...etiquetas.values()].sort((a, b) => b.temas.length - a.temas.length || a.etiqueta.localeCompare(b.etiqueta, 'es'));
+}
+
+/** Otros temas que comparten etiquetas con este: más en común primero, a igualdad el más reciente. */
+export async function temasRelacionados(tema: CollectionEntry<'temas'>, limite: number) {
+  const propias = new Set(tema.data.etiquetas.map(slugEtiqueta));
+  return (await temasRecientes())
+    .filter(({ id }) => id !== tema.id)
+    .map((otro) => ({ otro, comunes: otro.data.etiquetas.filter((etiqueta) => propias.has(slugEtiqueta(etiqueta))).length }))
+    .filter(({ comunes }) => comunes > 0)
+    .sort((a, b) => b.comunes - a.comunes)
+    .slice(0, limite)
+    .map(({ otro }) => otro);
 }

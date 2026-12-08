@@ -5,6 +5,9 @@ tipo: fauna
 grupo: Peces · escorpénidos
 resumen: El pez roca por excelencia, inmóvil, mimetizado y cargado de espinas venenosas.
 profundidad: { min: 20, max: 100 }
+tamano: 30–40 cm; hasta 50 cm
+peligro: Espinas venenosas
+relacionadas: [rascacio]
 ---
 
 ## Cómo reconocerlo

@@ -58,6 +58,16 @@ const especies = defineCollection({
       grupo: z.string(),
       resumen: z.string(),
       profundidad: profundidad.optional(),
+      /** Otros nombres con los que se la conoce en la costa. */
+      nombresPopulares: z.array(z.string()).default([]),
+      /** Talla en una línea, por ejemplo «30–40 cm; hasta 50 cm». */
+      tamano: z.string().optional(),
+      /** Aviso corto si hay algo que evitar (espinas venenosas, mordedura…). Sale destacado en la ficha y la tarjeta. */
+      peligro: z.string().optional(),
+      /** Estado de conservación con su fuente, por ejemplo «Preocupación menor (UICN)». */
+      estado: z.string().optional(),
+      /** Fichas con las que se confunde o que van de la mano; salen como «Ver también». */
+      relacionadas: z.array(reference('especies')).default([]),
       imagen: z.object({ src: image(), alt: z.string() }).optional(),
     }),
 });

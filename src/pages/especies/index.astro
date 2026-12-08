@@ -9,6 +9,15 @@ const grupos = [
   { titulo: 'Fauna', fichas: especies.filter(({ data }) => data.tipo === 'fauna') },
   { titulo: 'Flora', fichas: especies.filter(({ data }) => data.tipo === 'flora') },
 ];
+
+// Primera palabra del grupo: «Peces · escorpénidos» → «Peces».
+const familiaDe = (grupo: string) => grupo.split(' · ')[0];
+
+// Con pocas fichas un filtro estorba más que ayuda.
+const MIN_PARA_FILTRAR = 10;
+const filtrable = especies.length >= MIN_PARA_FILTRAR;
+const familias = [...new Set(especies.map(({ data }) => familiaDe(data.grupo)))].sort((a, b) => a.localeCompare(b, 'es'));
+const hayPeligrosas = especies.some(({ data }) => data.peligro);
 ---
 
 <Base titulo="Fauna y flora" descripcion="Fichas de la fauna y la flora del Cantábrico vistas buceando.">
@@ -19,16 +28,35 @@ const grupos = [
   />
   <div class="contenedor cuerpo">
     {
+      filtrable && (
+        <div class="filtros" role="group" aria-label="Filtrar fichas">
+          <button type="button" data-filtro="todas" aria-pressed="true">
+            Todas
+          </button>
+          {familias.map((familia) => (
+            <button type="button" data-filtro={familia} aria-pressed="false">
+              {familia}
+            </button>
+          ))}
+          {hayPeligrosas && (
+            <button type="button" data-filtro="peligro" aria-pressed="false">
+              Con peligro
+            </button>
+          )}
+        </div>
+      )
+    }
+    {
       grupos.map(({ titulo, fichas }) => (
-        <section class="bloque">
+        <section class="bloque" data-seccion>
           <h2>
-            {titulo} <span class="dato">{fichas.length}</span>
+            {titulo} <span class="dato" data-cuenta>{fichas.length}</span>
           </h2>
           {fichas.length > 0 ? (
             <ul class="rejilla">
               {fichas.map((especie) => (
-                <li>
-                  <TarjetaEspecie especie={especie} />
+                <li data-familia={familiaDe(especie.data.grupo)} data-peligro={especie.data.peligro ? 'si' : 'no'}>
+                  <TarjetaEspecie especie={especie} sinTipo />
                 </li>
               ))}
             </ul>
@@ -51,4 +79,53 @@ const grupos = [
     color: var(--ocle);
     vertical-align: super;
   }
+
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .filtros button {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--tinta);
+    border-radius: 99px;
+    background: transparent;
+    font: 0.8125rem var(--f-dato);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tinta);
+    cursor: pointer;
+  }
+
+  .filtros button[aria-pressed='true'] {
+    background: var(--tinta);
+    color: var(--papel);
+  }
 </style>
+
+<script>
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+  const secciones = [...document.querySelectorAll<HTMLElement>('[data-seccion]')];
+
+  function aplicar(filtro: string) {
+    for (const boton of botones) boton.setAttribute('aria-pressed', String(boton.dataset.filtro === filtro));
+    for (const seccion of secciones) {
+      const fichas = [...seccion.querySelectorAll<HTMLElement>('li[data-familia]')];
+      for (const ficha of fichas) {
+        ficha.hidden = !(
+          filtro === 'todas' ||
+          (filtro === 'peligro' ? ficha.dataset.peligro === 'si' : ficha.dataset.familia === filtro)
+        );
+      }
+      const visibles = fichas.filter((ficha) => !ficha.hidden).length;
+      // Una sección con fichas pero ninguna visible se oculta; la vacía de origen sigue mostrando su aviso.
+      seccion.hidden = fichas.length > 0 && visibles === 0;
+      const cuenta = seccion.querySelector('[data-cuenta]');
+      if (cuenta && fichas.length > 0) cuenta.textContent = String(visibles);
+    }
+  }
+
+  for (const boton of botones) boton.addEventListener('click', () => aplicar(boton.dataset.filtro ?? 'todas'));
+</script>

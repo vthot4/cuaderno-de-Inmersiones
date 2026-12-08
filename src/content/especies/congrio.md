@@ -5,6 +5,9 @@ tipo: fauna
 grupo: Peces · anguiliformes
 resumen: El gran anguiliforme de las grietas. De día solo asoma la cabeza; de noche sale a cazar.
 profundidad: { min: 3, max: 40 }
+tamano: Hembras hasta 3 m; machos hasta 1,5 m
+peligro: Muerde fuerte
+relacionadas: [pulpo-comun]
 ---
 
 ## Cómo reconocerlo

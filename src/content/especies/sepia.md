@@ -5,6 +5,9 @@ tipo: fauna
 grupo: Cefalópodos
 resumen: El cefalópodo que cambia de color y de textura en un instante. Vive uno o dos años y se acerca a la costa a desovar.
 profundidad: { min: 1, max: 100 }
+nombresPopulares: [Choco, Luda, Jibia]
+tamano: 15–30 cm de manto; hasta 45 cm
+relacionadas: [pulpo-comun]
 ---
 
 ## Cómo reconocerla

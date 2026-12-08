@@ -5,6 +5,9 @@ tipo: flora
 grupo: Algas rojas
 resumen: El alga roja que tapiza la roca batida del Cantábrico, formadora de bosquetes y materia prima del agar.
 profundidad: { min: 0, max: 25 }
+nombresPopulares: [Caloca]
+tamano: Matas de 20–40 cm
+relacionadas: [maragota]
 ---
 
 ## Cómo reconocerla

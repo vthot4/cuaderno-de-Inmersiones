@@ -5,6 +5,10 @@ tipo: fauna
 grupo: Cefalópodos
 resumen: El inquilino más listo de las grietas. Cambia de color y de textura en un parpadeo y solo se reproduce una vez.
 profundidad: { min: 0, max: 40 }
+tamano: 60 cm de media; hasta 1,3 m
+peligro: Saliva paralizante; no lo manipules
+estado: Preocupación menor (UICN, 2018)
+relacionadas: [sepia, congrio]
 ---
 
 ## Cómo reconocerlo

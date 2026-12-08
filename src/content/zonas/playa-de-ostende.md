@@ -7,7 +7,7 @@ coordenadas: { lat: 43.3891, lon: -3.2268 }
 profundidad: { min: 0, max: 15 }
 acceso: costa
 nivel: Todos los niveles
-fauna: [congrio, rascacio, cabracho, sepia]
+fauna: [congrio, rascacio, sepia]
 mapa:
   titulo: Mapa de las anclas
   nota: >-

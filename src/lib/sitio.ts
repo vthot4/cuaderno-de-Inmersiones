@@ -38,6 +38,18 @@ export const decimal = (n: number) => n.toLocaleString('es-ES', { maximumFractio
 export const horasMinutos = (minutos: number) =>
   minutos < 60 ? `${minutos} min` : `${Math.floor(minutos / 60)} h ${String(minutos % 60).padStart(2, '0')} min`;
 
+/** Tiempo de lectura aproximado de un texto en Markdown, a 200 palabras por minuto. */
+export const minutosLectura = (texto: string) => Math.max(1, Math.round(texto.split(/\s+/).length / 200));
+
+/** Etiqueta convertida en tramo de URL: `Fitoplancton` → `fitoplancton`, `Zonas áridas` → `zonas-aridas`. */
+export const slugEtiqueta = (etiqueta: string) =>
+  etiqueta
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 function gradosMinutos(valor: number, positivo: string, negativo: string) {
   const minutosTotales = Math.round(Math.abs(valor) * 600) / 10;
   const grados = Math.floor(minutosTotales / 60);
