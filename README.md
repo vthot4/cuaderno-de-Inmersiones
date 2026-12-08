@@ -96,8 +96,16 @@ tipo: fauna                    # fauna | flora
 grupo: Cefalópodos
 resumen: Una frase.
 profundidad: { min: 0, max: 40 }   # opcional: franja donde la encuentras
+nombresPopulares: [Choco, Jibia]   # opcional
+tamano: 15–30 cm; hasta 45 cm      # opcional
+peligro: Espinas venenosas         # opcional: sale como aviso en la ficha y la tarjeta
+estado: Preocupación menor (UICN)  # opcional: con su fuente
+relacionadas: [pulpo-comun]        # opcional: salen como «Ver también»
 ---
 ```
+
+La ficha lista sola las zonas que declaran la especie en su `fauna` y las inmersiones donde la anotaste. Con diez
+fichas o más, el índice añade filtros por grupo y por «Con peligro».
 
 ### Tema — `src/content/temas/`
 
@@ -111,6 +119,17 @@ fecha: 2026-10-10
 etiquetas: [luz, agua]         # opcional
 ---
 ```
+
+Cada etiqueta enlaza a su página con los temas que la comparten, y el tema muestra su tiempo de lectura, un índice
+lateral si tiene tres secciones (`##`) o más, y hasta dos temas relacionados por etiquetas en común.
+
+### Texto largo
+
+- Las tablas de Markdown se desplazan dentro de su caja si no caben. Para alinear una columna de cifras a la derecha,
+  `---:` en la fila de guiones (`| --- | ---: |`).
+- Cada `##` y `###` lleva un enlace a su sección (aparece al pasar el ratón), y una sección `## Fuentes` sale con
+  letra más pequeña.
+- Una fórmula en su propia línea: `<p class="formula"><var>I</var> = <var>I</var><sub>0</sub> · e<sup>−<var>a</var>·<var>z</var></sup></p>`.
 
 ### Fotos
 
@@ -139,7 +158,9 @@ Si el frontmatter cita una zona o una especie que no existe, la compilación fal
 3. Cada `git push` a `main` compila y publica con `.github/workflows/deploy.yml` en
    <https://vthot4.github.io/cuaderno-de-Inmersiones/>.
 
-Con dominio propio: en `astro.config.mjs` cambia `site`, elimina `base`, y crea `public/CNAME` con el dominio.
+Con dominio propio: en `astro.config.mjs` cambia `site`, elimina `base`, y crea `public/CNAME` con el dominio. Ahí
+mismo, `redirects` lleva la dirección antigua del ocle (`/especies/gelidium`) con la base escrita a mano: ajústala
+también, o bórrala si ya nadie enlaza la vieja.
 
 ## Dónde tocar
 
@@ -156,3 +177,5 @@ Con dominio propio: en `astro.config.mjs` cambia `site`, elimina `base`, y crea 
 - `/sitemap.xml` y `/robots.txt` (este último, en `public/`, con la dirección del sitio escrita a mano: cámbiala si
   cambia el dominio).
 - `public/og.png`: la imagen que sale al compartir un enlace (1200 × 630).
+- Una página por etiqueta de los temas (`/temas/etiqueta/<etiqueta>/`) y datos estructurados (schema.org) en los temas
+  (`Article`) y en las especies (`Taxon`).
