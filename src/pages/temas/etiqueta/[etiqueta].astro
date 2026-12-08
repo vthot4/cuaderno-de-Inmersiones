@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Encabezado from '../../../components/Encabezado.astro';
+import FilaTema from '../../../components/FilaTema.astro';
+import { etiquetasDeTemas } from '../../../lib/contenido';
+import { ruta } from '../../../lib/sitio';
+
+export async function getStaticPaths() {
+  const etiquetas = await etiquetasDeTemas();
+  return etiquetas.map((actual) => ({ params: { etiqueta: actual.slug }, props: { actual, etiquetas } }));
+}
+
+const { actual, etiquetas } = Astro.props;
+const { etiqueta, temas } = actual;
+const titulo = etiqueta.charAt(0).toLocaleUpperCase('es') + etiqueta.slice(1);
+const resumen = temas.length === 1 ? 'Un tema con esta etiqueta.' : `${temas.length} temas con esta etiqueta.`;
+---
+
+<Base titulo={`Temas sobre ${etiqueta}`} descripcion={resumen}>
+  <Encabezado sobre="Etiqueta" titulo={titulo} resumen={resumen}>
+    <ul class="etiquetas">
+      <li>
+        <a href={ruta('/temas/')}>← Todos los temas</a>
+      </li>
+      {
+        etiquetas.map(({ slug, etiqueta: otra }) => (
+          <li>
+            <a href={ruta(`/temas/etiqueta/${slug}/`)} aria-current={slug === actual.slug ? 'page' : undefined}>
+              {otra}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Encabezado>
+  <div class="contenedor cuerpo">
+    {temas.map((tema) => <FilaTema tema={tema} />)}
+  </div>
+</Base>
+
+<style>
+  .cuerpo {
+    padding-block: 1.5rem 5rem;
+  }
+</style>

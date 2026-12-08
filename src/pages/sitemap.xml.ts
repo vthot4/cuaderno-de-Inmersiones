@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { etiquetasDeTemas } from '../lib/contenido';
 import { NAVEGACION, fechaISO, ruta } from '../lib/sitio';
 
 interface Entrada {
@@ -8,11 +9,12 @@ interface Entrada {
 }
 
 export const GET: APIRoute = async ({ site }) => {
-  const [inmersiones, zonas, especies, temas] = await Promise.all([
+  const [inmersiones, zonas, especies, temas, etiquetas] = await Promise.all([
     getCollection('inmersiones'),
     getCollection('zonas'),
     getCollection('especies'),
     getCollection('temas'),
+    etiquetasDeTemas(),
   ]);
 
   const entradas: Entrada[] = [
@@ -22,6 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...zonas.map(({ id }) => ({ camino: `/zonas/${id}/` })),
     ...especies.map(({ id }) => ({ camino: `/especies/${id}/` })),
     ...temas.map(({ id, data }) => ({ camino: `/temas/${id}/`, modificada: data.fecha })),
+    ...etiquetas.map(({ slug }) => ({ camino: `/temas/etiqueta/${slug}/` })),
   ];
 
   const urls = entradas

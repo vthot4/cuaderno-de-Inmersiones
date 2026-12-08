@@ -2,9 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Encabezado from '../../components/Encabezado.astro';
 import FilaTema from '../../components/FilaTema.astro';
-import { temasRecientes } from '../../lib/contenido';
+import { etiquetasDeTemas, temasRecientes } from '../../lib/contenido';
+import { ruta } from '../../lib/sitio';
 
-const temas = await temasRecientes();
+const [temas, etiquetas] = await Promise.all([temasRecientes(), etiquetasDeTemas()]);
 ---
 
 <Base titulo="Temas" descripcion="Artículos sobre el mar, el buceo y lo que lo rodea.">
@@ -12,7 +13,22 @@ const temas = await temasRecientes();
     sobre="Apuntes sueltos"
     titulo="Temas"
     resumen="Todo lo que no es una zona, una especie ni una inmersión concreta."
-  />
+  >
+    {
+      etiquetas.length > 0 && (
+        <ul class="etiquetas">
+          {etiquetas.map(({ slug, etiqueta, temas }) => (
+            <li>
+              <a href={ruta(`/temas/etiqueta/${slug}/`)}>
+                {etiqueta}
+                <span class="cuenta">{temas.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </Encabezado>
   <div class="contenedor cuerpo">
     {temas.length > 0 ? temas.map((tema) => <FilaTema tema={tema} />) : <p class="vacio">Todavía no hay temas escritos.</p>}
   </div>

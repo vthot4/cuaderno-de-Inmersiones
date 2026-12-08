@@ -3,7 +3,9 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Encabezado from '../../components/Encabezado.astro';
-import { fecha } from '../../lib/sitio';
+import FilaTema from '../../components/FilaTema.astro';
+import { temasRelacionados } from '../../lib/contenido';
+import { SITIO, fecha, fechaISO, minutosLectura, ruta, slugEtiqueta } from '../../lib/sitio';
 
 export async function getStaticPaths() {
   const temas = await getCollection('temas');
@@ -12,24 +14,163 @@ export async function getStaticPaths() {
 
 const { tema } = Astro.props;
 const { titulo, resumen, etiquetas, imagen } = tema.data;
-const sobre = [fecha(tema.data.fecha), ...etiquetas].join(' · ');
-const { Content } = await render(tema);
+const minutos = minutosLectura(tema.body ?? '');
+const sobre = `${fecha(tema.data.fecha)} · ${minutos} min de lectura`;
+const { Content, headings } = await render(tema);
+const relacionados = await temasRelacionados(tema, 2);
+
+// Un índice solo compensa en artículos largos.
+const indice = headings.filter(({ depth }) => depth === 2);
+const conIndice = indice.length >= 3;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: titulo,
+  description: resumen,
+  datePublished: fechaISO(tema.data.fecha),
+  inLanguage: 'es',
+  keywords: etiquetas.join(', '),
+  isPartOf: { '@type': 'Blog', name: SITIO.titulo },
+};
 ---
 
-<Base titulo={titulo} descripcion={resumen}>
-  <Encabezado sobre={sobre} titulo={titulo} resumen={resumen} />
-  <div class="contenedor cuerpo">
-    {imagen && <Image class="foto" src={imagen.src} alt={imagen.alt} width={1400} />}
-    <article class="prosa">
-      <Content />
-    </article>
+<Base titulo={titulo} descripcion={resumen} publicado={tema.data.fecha} jsonLd={jsonLd}>
+  <Encabezado sobre={sobre} titulo={titulo} resumen={resumen}>
+    {
+      etiquetas.length > 0 && (
+        <ul class="etiquetas">
+          {etiquetas.map((etiqueta) => (
+            <li>
+              <a href={ruta(`/temas/etiqueta/${slugEtiqueta(etiqueta)}/`)}>{etiqueta}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </Encabezado>
+  <div class="contenedor">
+    {imagen && <Image class="foto portada-tema" src={imagen.src} alt={imagen.alt} width={1400} />}
+    <div class:list={['columnas', { sinIndice: !conIndice }]}>
+      <article class="prosa">
+        <Content />
+      </article>
+      {
+        conIndice && (
+          <aside>
+            <details class="indice" open>
+              <summary class="dato">En esta página</summary>
+              <ol>
+                {indice.map(({ slug, text }) => (
+                  <li>
+                    <a href={`#${slug}`}>{text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </aside>
+        )
+      }
+    </div>
+
+    {
+      relacionados.length > 0 && (
+        <section class="bloque">
+          <h2>Temas relacionados</h2>
+          {relacionados.map((otro) => (
+            <FilaTema tema={otro} />
+          ))}
+        </section>
+      )
+    }
   </div>
 </Base>
 
 <style>
-  .cuerpo {
+  .portada-tema {
+    margin-top: 2.5rem;
+  }
+
+  .sinIndice {
+    display: block;
+  }
+
+  /* En pantallas estrechas el índice va sobre el artículo. */
+  @media (max-width: 61.99rem) {
+    .columnas {
+      gap: 1.5rem;
+    }
+
+    aside {
+      order: -1;
+    }
+  }
+
+  .indice summary {
+    cursor: pointer;
+    color: var(--tinta-suave);
+  }
+
+  .indice ol {
     display: grid;
-    gap: 2.5rem;
-    padding-block: 2.5rem 5rem;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 0 0 0 1rem;
+    border-left: 1px solid var(--linea);
+    list-style: none;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .indice a {
+    color: var(--tinta);
+    text-decoration: none;
+  }
+
+  .indice a:hover,
+  .indice a[aria-current='true'] {
+    color: var(--ocle);
+  }
+
+  .indice a[aria-current='true'] {
+    font-weight: 600;
   }
 </style>
+
+<script>
+  // En pantallas estrechas el índice va plegado sobre el artículo; en las anchas, abierto a un lado.
+  const indice = document.querySelector<HTMLDetailsElement>('details.indice');
+  if (indice && matchMedia('(max-width: 61.99rem)').matches) indice.open = false;
+
+  // Marca en el índice la sección que se está leyendo: la última cuyo encabezado ya pasó el tercio superior.
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.indice a')].map((enlace) => ({
+    enlace,
+    encabezado: document.getElementById(decodeURIComponent(enlace.hash.slice(1))),
+  }));
+  if (enlaces.length > 0) {
+    let pendiente = false;
+    const marcar = () => {
+      pendiente = false;
+      const umbral = innerHeight / 3;
+      let actual = -1;
+      enlaces.forEach(({ encabezado }, i) => {
+        if (encabezado && encabezado.getBoundingClientRect().top <= umbral) actual = i;
+      });
+      enlaces.forEach(({ enlace }, i) => {
+        if (i === actual) enlace.setAttribute('aria-current', 'true');
+        else enlace.removeAttribute('aria-current');
+      });
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!pendiente) {
+          pendiente = true;
+          requestAnimationFrame(marcar);
+        }
+      },
+      { passive: true },
+    );
+    marcar();
+  }
+</script>
