@@ -130,6 +130,15 @@ lateral si tiene tres secciones (`##`) o más, y hasta dos temas relacionados po
 - Cada `##` y `###` lleva un enlace a su sección (aparece al pasar el ratón), y una sección `## Fuentes` sale con
   letra más pequeña.
 - Una fórmula en su propia línea: `<p class="formula"><var>I</var> = <var>I</var><sub>0</sub> · e<sup>−<var>a</var>·<var>z</var></sup></p>`.
+- Un gráfico dentro del texto: `<figure class="grafico"><div class="lienzo"><svg viewBox="…">…</svg></div><figcaption>…</figcaption></figure>`,
+  en una sola pieza sin líneas en blanco (Markdown corta el HTML en cada una). Dentro del SVG, las clases `rejilla`,
+  `eje`, `banda`, `linea`, `linea-roja`, `guia`, `punto`, `punto-rojo`, `t-mar` y `t-roja` de `global.css` dan los
+  colores; el gráfico mantiene un ancho mínimo y se desplaza en pantallas estrechas.
+
+### Cifras con datos
+
+El tema de la temperatura del Cantábrico sale de datos descargados y analizados con los scripts de
+`scripts/temperatura/` (ver su `README.md`), que regeneran las tablas y los gráficos.
 
 ### Fotos
 
